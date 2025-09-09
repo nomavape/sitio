@@ -1,0 +1,3056 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NøMA - Fuera del Algoritmo</title>
+    <link rel="icon" type="image/png" href="/images/favicon.png">
+    <meta name="description" content="NøMA. Fuera del algoritmo. Un ritual simple para aterrizar en medio del ruido. CBD puro, sin nicotina.">
+    <meta name="author" content="NøMA">
+
+    <meta property="og:title" content="NøMA - Fuera del Algoritmo">
+    <meta property="og:description" content="Un ritual simple para aterrizar en medio del ruido. CBD puro, sin nicotina.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="/images/ea7a968f-eb81-46a8-9b6f-6194bf87a90f.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NøMA - Fuera del Algoritmo">
+    <meta name="twitter:description" content="Un ritual simple para aterrizar en medio del ruido. CBD puro, sin nicotina.">
+    <meta name="twitter:image" content="/images/ea7a968f-eb81-46a8-9b6f-6194bf87a90f.png">
+    
+    <link rel="icon" href="/images/55f7ef9b-2a6e-49b7-a9e7-7a359424cd75.png" type="image/png">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'noma-green': '#00ff88',
+                        'noma-yellow': '#ffff00',
+                        'noma-magenta': '#ff00ff',
+                        'noma-cyan': '#00ffff',
+                    },
+                    keyframes: {
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        'glitch': {
+                            '0%': { transform: 'translate(0)' },
+                            '20%': { transform: 'translate(-2px, 2px)' },
+                            '40%': { transform: 'translate(-2px, -2px)' },
+                            '60%': { transform: 'translate(2px, 2px)' },
+                            '80%': { transform: 'translate(2px, -2px)' },
+                            '100%': { transform: 'translate(0)' }
+                        },
+                        'pulse-neon': {
+                            '0%, 100%': { 
+                                boxShadow: '0 0 5px currentColor, 0 0 10px currentColor',
+                                transform: 'scale(1)'
+                            },
+                            '50%': { 
+                                boxShadow: '0 0 10px currentColor, 0 0 20px currentColor',
+                                transform: 'scale(1.02)'
+                            }
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glitch': 'glitch 0.3s ease-in-out infinite',
+                        'pulse-neon': 'pulse-neon 2s ease-in-out infinite'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        .noma-gradient {
+            background: linear-gradient(135deg, #00ff88, #ffff00, #ff00ff, #00ffff);
+            background-size: 400% 400%;
+            animation: gradient 8s ease infinite;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .glitch-text {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch-text::before {
+            animation: glitch 0.3s ease-in-out infinite;
+            color: #ff00ff;
+            z-index: -1;
+        }
+        
+        .glitch-text::after {
+            animation: glitch 0.3s ease-in-out infinite reverse;
+            color: #00ffff;
+            z-index: -2;
+        }
+        
+        .btn-noma {
+            background: linear-gradient(45deg, #00ff88, #ffff00);
+            color: #000000;
+            font-weight: 700;
+            padding: 16px 32px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-noma:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+        }
+        
+        .btn-noma::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-noma:hover::before {
+            left: 100%;
+        }
+        
+        .countdown-digit {
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            transition: all 0.3s ease;
+            animation: pulse-neon 2s ease-in-out infinite;
+        }
+        
+        .countdown-digit.updating {
+            transform: scale(1.1);
+            background: linear-gradient(45deg, #ffff00, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .audio-player {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #00ff88;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .play-button {
+            background: linear-gradient(45deg, #00ff88, #ffff00);
+            color: #000000;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+        
+        .play-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+        
+        .play-button.playing {
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+        }
+        
+        .sticker {
+            position: absolute;
+            background: rgba(255, 0, 255, 0.1);
+            border: 1px solid #ff00ff;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ff00ff;
+            animation: float 4s ease-in-out infinite;
+            z-index: 10;
+            font-family: 'Kalam', cursive;
+            transform: rotate(-2deg);
+        }
+        
+        .storyboard-text {
+            font-family: 'Kalam', cursive;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+        
+        .switch-on {
+            background: linear-gradient(45deg, #ff0040, #ff6b6b);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .switch-on::before {
+            content: '🔔';
+            margin-right: 8px;
+            animation: pulse 1s infinite;
+        }
+        
+        .switch-off {
+            background: linear-gradient(45deg, #00ff88, #00cc6a);
+            color: black;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .switch-off::before {
+            content: '✨';
+            margin-right: 8px;
+            animation: float 2s ease-in-out infinite;
+        }
+        
+        .handwritten-note {
+            position: absolute;
+            background: rgba(255, 255, 0, 0.9);
+            border: 2px dashed #ffff00;
+            border-radius: 8px;
+            padding: 12px;
+            font-family: 'Kalam', cursive;
+            font-size: 14px;
+            color: #000000;
+            transform: rotate(3deg);
+            z-index: 25; /* Mayor z-index para estar sobre todo */
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            pointer-events: none;
+        }
+        
+        .connection-line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, #00ff88, #ff00ff);
+            z-index: 1;
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        .sticker-1 { top: 10%; left: 5%; animation-delay: 0s; }
+        .sticker-2 { top: 20%; right: 10%; animation-delay: 1s; }
+        .sticker-3 { bottom: 30%; left: 8%; animation-delay: 2s; }
+        .sticker-4 { bottom: 20%; right: 5%; animation-delay: 3s; }
+        .sticker-5 { top: 50%; left: 2%; animation-delay: 4s; }
+        .sticker-6 { top: 70%; right: 3%; animation-delay: 5s; }
+        
+        /* Story Images - Organic Style */
+        .story-image {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            transform: rotate(var(--rotation, 0deg));
+            box-shadow: 
+                0 4px 8px rgba(0,0,0,0.3),
+                0 8px 16px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+            width: 100%;
+            height: 400px; /* Más altura para mejor proporción vertical */
+        }
+        
+        .story-image:hover {
+            transform: rotate(var(--rotation, 0deg)) scale(1.02);
+        }
+        
+        .story-image img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover; /* Para mantener proporción y llenar el contenedor */
+            object-position: center center; /* PERFECTAMENTE CENTRADO */
+            display: block;
+            border-radius: 8px;
+        }
+        
+        /* Tape Effect - Outside the image */
+        .tape-effect {
+            position: absolute;
+            top: -12px;
+            left: 20%;
+            right: 20%;
+            height: 20px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 10px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+            z-index: 20;
+        }
+        
+        .tape-effect::before {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 6px;
+            right: 6px;
+            bottom: 3px;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 3px,
+                rgba(0,0,0,0.15) 3px,
+                rgba(0,0,0,0.15) 6px
+            );
+            border-radius: 6px;
+        }
+        
+        /* Vintage Filter */
+        .vintage-filter {
+            filter: sepia(0.2) contrast(1.1) brightness(1.1) saturate(1.2);
+        }
+        
+        /* Random Rotations */
+        .rotate-1 { --rotation: -2deg; }
+        .rotate-2 { --rotation: 1deg; }
+        .rotate-3 { --rotation: -1deg; }
+        .rotate-4 { --rotation: 2deg; }
+        .rotate-5 { --rotation: -1.5deg; }
+        .rotate-6 { --rotation: 1.5deg; }
+        
+        /* Winamp-Style Karaoke Player */
+        .winamp-player {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border: 2px solid #00ff88;
+            border-radius: 8px;
+            padding: 0;
+            margin: 40px 0;
+            font-family: 'Courier New', monospace;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+            overflow: hidden;
+        }
+        
+        .winamp-header {
+            background: linear-gradient(90deg, #00ff88, #00cc6a);
+            color: #000;
+            padding: 8px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        
+        .winamp-controls {
+            display: flex;
+            gap: 4px;
+        }
+        
+        .winamp-btn {
+            width: 16px;
+            height: 16px;
+            border: 1px solid #000;
+            background: #ccc;
+            color: #000;
+            font-size: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.1s ease;
+        }
+        
+        .winamp-btn:hover {
+            background: #fff;
+        }
+        
+        .winamp-btn.close:hover {
+            background: #ff0000;
+            color: #fff;
+        }
+        
+        .winamp-display {
+            background: #000;
+            color: #00ff88;
+            padding: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        .winamp-visualizer {
+            display: flex;
+            gap: 2px;
+            align-items: end;
+            height: 20px;
+        }
+        
+        .visualizer-bar {
+            width: 3px;
+            background: #00ff88;
+            border-radius: 1px;
+            animation: visualizer 0.5s ease-in-out infinite alternate;
+        }
+        
+        .visualizer-bar:nth-child(1) { animation-delay: 0s; }
+        .visualizer-bar:nth-child(2) { animation-delay: 0.1s; }
+        .visualizer-bar:nth-child(3) { animation-delay: 0.2s; }
+        .visualizer-bar:nth-child(4) { animation-delay: 0.3s; }
+        .visualizer-bar:nth-child(5) { animation-delay: 0.4s; }
+        .visualizer-bar:nth-child(6) { animation-delay: 0.5s; }
+        .visualizer-bar:nth-child(7) { animation-delay: 0.6s; }
+        .visualizer-bar:nth-child(8) { animation-delay: 0.7s; }
+        
+        @keyframes visualizer {
+            0% { height: 4px; }
+            100% { height: 20px; }
+        }
+        
+        .winamp-controls-panel {
+            background: #333;
+            padding: 12px;
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr 1fr;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        .winamp-buttons {
+            display: flex;
+            gap: 4px;
+        }
+        
+        .winamp-buttons .winamp-btn {
+            width: 24px;
+            height: 24px;
+            font-size: 12px;
+        }
+        
+        .winamp-progress {
+            display: flex;
+            align-items: center;
+        }
+        
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: #000;
+            border: 1px solid #666;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff88, #ffff00);
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+        
+        .progress-handle {
+            position: absolute;
+            top: -2px;
+            width: 12px;
+            height: 12px;
+            background: #00ff88;
+            border: 1px solid #fff;
+            border-radius: 50%;
+            cursor: pointer;
+            transform: translateX(-50%);
+        }
+        
+        .winamp-volume {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .volume-label {
+            font-size: 10px;
+            color: #ccc;
+            min-width: 25px;
+        }
+        
+        .volume-track {
+            width: 60px;
+            height: 6px;
+            background: #000;
+            border: 1px solid #666;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .volume-bar {
+            height: 100%;
+            background: #00ff88;
+            width: 80%;
+            transition: width 0.1s ease;
+        }
+        
+        .volume-handle {
+            position: absolute;
+            top: -3px;
+            width: 12px;
+            height: 12px;
+            background: #00ff88;
+            border: 1px solid #fff;
+            border-radius: 50%;
+            cursor: pointer;
+            transform: translateX(-50%);
+        }
+        
+        .winamp-options {
+            display: flex;
+            gap: 4px;
+        }
+        
+        .winamp-options .winamp-btn {
+            width: 20px;
+            height: 20px;
+            font-size: 10px;
+        }
+        
+        .winamp-lyrics {
+            background: #000;
+            color: #00ff88;
+            padding: 12px;
+            max-height: 120px;
+            overflow-y: auto;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+        
+        .lyrics-container {
+            text-align: center;
+        }
+        
+        .lyrics-line {
+            margin: 8px 0;
+            opacity: 0.3;
+            transition: all 0.3s ease;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+        
+        .lyrics-line.active {
+            opacity: 1;
+            background: rgba(0, 255, 136, 0.1);
+            color: #ffff00;
+            text-shadow: 0 0 10px #ffff00;
+            transform: scale(1.02);
+        }
+        
+        .lyrics-line.passed {
+            opacity: 0.6;
+            color: #00ff88;
+        }
+        
+        .karaoke-player {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(0, 255, 136, 0.3);
+        }
+        
+        .karaoke-play-button {
+            background: linear-gradient(45deg, #00ff88, #ffff00);
+            color: #000000;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(0, 255, 136, 0.3);
+        }
+        
+        .karaoke-play-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 24px rgba(0, 255, 136, 0.5);
+        }
+        
+        .karaoke-play-button.playing {
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            box-shadow: 0 6px 24px rgba(255, 0, 255, 0.5);
+        }
+        
+        .karaoke-lyrics {
+            font-family: 'Kalam', cursive;
+            font-size: 20px;
+            line-height: 2;
+            color: #ffffff;
+            text-align: center;
+        }
+        
+        .karaoke-line {
+            margin: 12px 0;
+            opacity: 0.5;
+            transition: all 0.4s ease;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+        
+        .karaoke-line.active {
+            opacity: 1;
+            color: #00ff88;
+            text-shadow: 0 0 15px #00ff88;
+            transform: scale(1.02);
+            background: rgba(0, 255, 136, 0.1);
+        }
+        
+        .karaoke-word {
+            display: inline-block;
+            transition: all 0.3s ease;
+            margin: 0 2px;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+        
+        .karaoke-word.active {
+            color: #ffff00;
+            text-shadow: 0 0 20px #ffff00;
+            background: rgba(255, 255, 0, 0.2);
+            animation: glitch 0.3s ease-in-out;
+        }
+        
+        /* Timeline Styles */
+        .karaoke-timeline {
+            margin: 20px 0;
+            padding: 0 20px;
+        }
+        
+        .timeline-track {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .timeline-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff88, #ffff00);
+            border-radius: 2px;
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+        
+        .timeline-time {
+            text-align: center;
+            margin-top: 8px;
+            font-size: 12px;
+            color: #888;
+        }
+        
+        /* Paragraph Styles */
+        .karaoke-paragraph {
+            margin: 20px 0;
+            opacity: 0.3;
+            transition: all 0.4s ease;
+        }
+        
+        .karaoke-paragraph.active {
+            opacity: 1;
+            transform: scale(1.02);
+        }
+        
+        /* DOOM-STYLE ALGORITHM ESCAPE GAME */
+        .game-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 1000;
+            display: none;
+            overflow: hidden;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .game-maze {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(0, 255, 136, 0.1) 2px,
+                    rgba(0, 255, 136, 0.1) 4px
+                ),
+                linear-gradient(45deg, #111, #000);
+        }
+        
+        /* Crosshair */
+        .crosshair {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            z-index: 100;
+            pointer-events: none;
+        }
+        
+        .crosshair::before,
+        .crosshair::after {
+            content: '';
+            position: absolute;
+            background: #00ff88;
+            box-shadow: 0 0 10px #00ff88;
+        }
+        
+        .crosshair::before {
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            transform: translateY(-50%);
+        }
+        
+        .crosshair::after {
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            transform: translateX(-50%);
+        }
+        
+        /* Enemies */
+        .enemy {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, #ff0040, #cc0033);
+            border: 2px solid #ff6666;
+            box-shadow: 0 0 20px #ff0040;
+            z-index: 10;
+            animation: enemyPulse 2s infinite;
+        }
+        
+        .enemy::before {
+            content: '🤖';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 24px;
+        }
+        
+        .enemy.destroyed {
+            background: linear-gradient(45deg, #00ff88, #00cc6a);
+            border-color: #00ff88;
+            box-shadow: 0 0 20px #00ff88;
+            animation: enemyDestroy 0.5s ease-out forwards;
+        }
+        
+        .enemy.destroyed::before {
+            content: '💥';
+            animation: explode 0.5s ease-out forwards;
+        }
+        
+        /* Zombies */
+        .zombie {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, #666666, #999999);
+            border: 2px solid #888888;
+            border-radius: 50%;
+            animation: zombieShuffle 3s infinite;
+            box-shadow: 0 0 15px #666666;
+        }
+        
+        .zombie::before {
+            content: '🧟';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 20px;
+        }
+        
+        .zombie.awakened {
+            background: linear-gradient(45deg, #00ff88, #00cc6a);
+            border-color: #00ff88;
+            box-shadow: 0 0 20px #00ff88;
+            animation: awakenAnimation 1s ease-out forwards;
+        }
+        
+        .zombie.awakened::before {
+            content: '✨';
+            animation: sparkle 1s ease-out forwards;
+        }
+        
+        /* Bullets */
+        .smoke-bullet {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: radial-gradient(circle, #ffffff, #cccccc);
+            border-radius: 50%;
+            box-shadow: 0 0 15px #ffffff;
+            opacity: 0.8;
+            z-index: 15;
+        }
+        
+        .bullet {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ffff00;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #ffff00;
+            z-index: 15;
+        }
+        
+        /* Power-ups */
+        .power-up {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border: 2px solid #00ff88;
+            background: rgba(0, 255, 136, 0.2);
+            z-index: 8;
+            animation: powerUpGlow 2s infinite;
+        }
+        
+        .power-up::before {
+            content: 'N';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #00ff88;
+            font-weight: bold;
+            font-size: 18px;
+            text-shadow: 0 0 10px #00ff88;
+        }
+        
+        /* Muzzle Flash */
+        .muzzle-flash {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #ffff00, transparent);
+            border-radius: 50%;
+            z-index: 20;
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .muzzle-flash.active {
+            animation: muzzleFlash 0.1s ease-out;
+        }
+        
+        @keyframes enemyPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @keyframes enemyDestroy {
+            0% { transform: scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: scale(0) rotate(360deg); opacity: 0; }
+        }
+        
+        @keyframes explode {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            100% { transform: translate(-50%, -50%) scale(2); }
+        }
+        
+        @keyframes zombieShuffle {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            25% { transform: translateX(2px) translateY(-1px); }
+            50% { transform: translateX(-1px) translateY(2px); }
+            75% { transform: translateX(-2px) translateY(-1px); }
+        }
+        
+        @keyframes awakenAnimation {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+        
+        @keyframes sparkle {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.5); }
+            100% { transform: scale(0); }
+        }
+        
+        @keyframes powerUpGlow {
+            0%, 100% { box-shadow: 0 0 10px #00ff88; }
+            50% { box-shadow: 0 0 20px #00ff88, 0 0 30px #00ff88; }
+        }
+        
+        @keyframes muzzleFlash {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(1.5); }
+        }
+        
+        .game-maze {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(0, 255, 136, 0.1) 2px,
+                    rgba(0, 255, 136, 0.1) 4px
+                ),
+                linear-gradient(45deg, #111, #000);
+        }
+        
+        /* Crosshair */
+        .crosshair {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            z-index: 100;
+            pointer-events: none;
+        }
+        
+        .crosshair::before,
+        .crosshair::after {
+            content: '';
+            position: absolute;
+            background: #00ff88;
+            box-shadow: 0 0 10px #00ff88;
+        }
+        
+        .crosshair::before {
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            transform: translateY(-50%);
+        }
+        
+        .crosshair::after {
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            transform: translateX(-50%);
+        }
+        
+        /* Enemies */
+        .enemy {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, #ff0040, #cc0033);
+            border: 2px solid #ff6666;
+            box-shadow: 0 0 20px #ff0040;
+            z-index: 10;
+            animation: enemyPulse 2s infinite;
+        }
+        
+        .enemy::before {
+            content: '🤖';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 24px;
+        }
+        
+        .enemy.destroyed {
+            background: linear-gradient(45deg, #00ff88, #00cc6a);
+            border-color: #00ff88;
+            box-shadow: 0 0 20px #00ff88;
+            animation: enemyDestroy 0.5s ease-out forwards;
+        }
+        
+        .enemy.destroyed::before {
+            content: '💥';
+            animation: explode 0.5s ease-out forwards;
+        }
+        
+        /* Zombies */
+        .zombie {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, #666666, #999999);
+            border: 2px solid #888888;
+            border-radius: 50%;
+            animation: zombieShuffle 3s infinite;
+            box-shadow: 0 0 15px #666666;
+        }
+        
+        .zombie::before {
+            content: '🧟';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 20px;
+        }
+        
+        .zombie.awakened {
+            background: linear-gradient(45deg, #00ff88, #00cc6a);
+            border-color: #00ff88;
+            box-shadow: 0 0 20px #00ff88;
+            animation: awakenAnimation 1s ease-out forwards;
+        }
+        
+        .zombie.awakened::before {
+            content: '✨';
+            animation: sparkle 1s ease-out forwards;
+        }
+        
+        /* Bullets */
+        .smoke-bullet {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: radial-gradient(circle, #ffffff, #cccccc);
+            border-radius: 50%;
+            box-shadow: 0 0 15px #ffffff;
+            opacity: 0.8;
+            z-index: 15;
+        }
+        
+        .bullet {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ffff00;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #ffff00;
+            z-index: 15;
+        }
+        
+        /* Power-ups */
+        .power-up {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border: 2px solid #00ff88;
+            background: rgba(0, 255, 136, 0.2);
+            z-index: 8;
+            animation: powerUpGlow 2s infinite;
+        }
+        
+        .power-up::before {
+            content: 'N';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #00ff88;
+            font-weight: bold;
+            font-size: 18px;
+            text-shadow: 0 0 10px #00ff88;
+        }
+        
+        /* Muzzle Flash */
+        .muzzle-flash {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #ffff00, transparent);
+            border-radius: 50%;
+            z-index: 20;
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .muzzle-flash.active {
+            animation: muzzleFlash 0.1s ease-out;
+        }
+        
+        @keyframes enemyPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @keyframes enemyDestroy {
+            0% { transform: scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: scale(0) rotate(360deg); opacity: 0; }
+        }
+        
+        @keyframes explode {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            100% { transform: translate(-50%, -50%) scale(2); }
+        }
+        
+        @keyframes zombieShuffle {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            25% { transform: translateX(2px) translateY(-1px); }
+            50% { transform: translateX(-1px) translateY(2px); }
+            75% { transform: translateX(-2px) translateY(-1px); }
+        }
+        
+        @keyframes awakenAnimation {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+        
+        @keyframes sparkle {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.5); }
+            100% { transform: scale(0); }
+        }
+        
+        @keyframes powerUpGlow {
+            0%, 100% { box-shadow: 0 0 10px #00ff88; }
+            50% { box-shadow: 0 0 20px #00ff88, 0 0 30px #00ff88; }
+        }
+        
+        @keyframes muzzleFlash {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(1.5); }
+        }
+        
+        /* Game UI Styles */
+        .game-ui {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            z-index: 20;
+        }
+        
+        .game-stats {
+            display: flex;
+            justify-content: space-between;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px 20px;
+            border-radius: 10px;
+            border: 2px solid #00ff88;
+            backdrop-filter: blur(10px);
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-label {
+            display: block;
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 5px;
+        }
+        
+        .stat-value {
+            display: block;
+            font-size: 18px;
+            font-weight: bold;
+            color: #00ff88;
+            text-shadow: 0 0 10px #00ff88;
+        }
+        
+        .smoke-particle {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 30%, rgba(255,255,255,0.5) 60%, transparent 100%);
+            border-radius: 50%;
+            opacity: 0.9;
+            animation: smoke-float 6s ease-out forwards;
+            pointer-events: none;
+            filter: blur(2px);
+        }
+        
+        .smoke-particle::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: smoke-expand 6s ease-out forwards;
+        }
+        
+        .smoke-particle.oval {
+            border-radius: 60% 40% 70% 30%;
+            width: 25px;
+            height: 15px;
+        }
+        
+        .smoke-particle.wave {
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            width: 18px;
+            height: 22px;
+        }
+        
+        .smoke-particle.cloud {
+            border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
+            width: 22px;
+            height: 18px;
+        }
+        
+        @keyframes smoke-float {
+            0% {
+                transform: translateY(0) scale(0.3) rotate(0deg);
+                opacity: 0.9;
+            }
+            15% {
+                transform: translateY(-30px) scale(0.6) rotate(15deg);
+                opacity: 0.8;
+            }
+            30% {
+                transform: translateY(-60px) scale(0.9) rotate(-10deg);
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateY(-100px) scale(1.2) rotate(20deg);
+                opacity: 0.6;
+            }
+            70% {
+                transform: translateY(-150px) scale(1.5) rotate(-15deg);
+                opacity: 0.4;
+            }
+            85% {
+                transform: translateY(-200px) scale(1.8) rotate(10deg);
+                opacity: 0.2;
+            }
+            100% {
+                transform: translateY(-250px) scale(2.2) rotate(-5deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes smoke-expand {
+            0% {
+                transform: scale(0.3);
+                opacity: 0.4;
+            }
+            100% {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        
+        .escape-button {
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            color: #000;
+            font-weight: 900;
+            padding: 20px 40px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-size: 24px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.5);
+        }
+        
+        .escape-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 50px rgba(255, 0, 255, 0.8);
+        }
+        
+        .escape-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .escape-button:hover::before {
+            left: 100%;
+        }
+        
+        .game-instructions {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #fff;
+            z-index: 20;
+        }
+        
+        .game-instructions h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 20px #00ff88;
+        }
+        
+        .game-instructions p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #ccc;
+        }
+        
+        .game-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 15;
+        }
+        
+        .victory-message {
+            text-align: center;
+            color: #00ff88;
+        }
+        
+        .victory-message h2 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px #00ff88;
+        }
+        
+        .victory-message p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-black text-white">
+
+    <!-- Hero Section - Interactive Experience -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden" id="hero-section">
+        <!-- Campaign Image as Background -->
+        <div class="absolute inset-0">
+            <img 
+                src="/atmosfera/campaña.png" 
+                alt="Personas usando NøMA" 
+                class="w-full h-full object-cover opacity-50"
+            />
+            <div class="absolute inset-0 bg-black/30"></div>
+        </div>
+        
+        <!-- Smoke Particles Container -->
+        <div id="smoke-container" class="fixed inset-0 pointer-events-none z-50"></div>
+        
+        <!-- Organic Floating Elements -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute top-32 left-16 w-6 h-6 bg-noma-green rounded-full animate-pulse opacity-40" style="animation-delay: 0s;"></div>
+            <div class="absolute top-48 right-24 w-4 h-4 bg-noma-yellow rounded-full animate-pulse opacity-50" style="animation-delay: 1.5s;"></div>
+            <div class="absolute bottom-48 left-32 w-8 h-8 bg-noma-magenta rounded-full animate-pulse opacity-30" style="animation-delay: 3s;"></div>
+            <div class="absolute bottom-32 right-16 w-5 h-5 bg-noma-cyan rounded-full animate-pulse opacity-45" style="animation-delay: 2s;"></div>
+            <div class="absolute top-64 left-1/2 w-3 h-3 bg-noma-green rounded-full animate-pulse opacity-60" style="animation-delay: 4s;"></div>
+            <div class="absolute bottom-64 right-1/3 w-7 h-7 bg-noma-yellow rounded-full animate-pulse opacity-35" style="animation-delay: 1s;"></div>
+        </div>
+        
+        <!-- Social Media Icons Floating -->
+        <div class="absolute top-20 right-8 flex flex-col gap-4 z-20">
+            <a href="https://www.instagram.com/nomavape.cl" target="_blank" class="w-12 h-12 bg-gradient-to-r from-noma-green to-noma-yellow rounded-full flex items-center justify-center hover:scale-110 transition-transform duration-300 shadow-lg">
+                <svg class="w-6 h-6 text-black" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+            </a>
+            <a href="https://www.facebook.com/nomavape.cl" target="_blank" class="w-12 h-12 bg-gradient-to-r from-noma-green to-noma-yellow rounded-full flex items-center justify-center hover:scale-110 transition-transform duration-300 shadow-lg">
+                <svg class="w-6 h-6 text-black" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+            </a>
+            <a href="https://www.tiktok.com/@nomavape.cl" target="_blank" class="w-12 h-12 bg-gradient-to-r from-noma-green to-noma-yellow rounded-full flex items-center justify-center hover:scale-110 transition-transform duration-300 shadow-lg">
+                <svg class="w-6 h-6 text-black" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                </svg>
+            </a>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 max-w-7xl mx-auto pt-20">
+            <!-- Logo - Centered and Spacious -->
+            <div class="mb-20">
+                <img 
+                    src="/images/logo.png" 
+                    alt="NøMA Logo" 
+                    class="w-48 sm:w-64 md:w-80 lg:w-96 h-auto mx-auto mb-8 animate-float"
+                />
+            </div>
+            
+            <!-- Main Message - Organic Layout -->
+            <div class="mb-16">
+                <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black mb-8 leading-tight">
+                    <span class="glitch-text block animate-glitch" data-text="FUERA DEL">FUERA DEL</span>
+                    <span class="glitch-text block animate-glitch" data-text="ALGORITMO">ALGORITMO</span>
+                </h1>
+                
+                <div class="max-w-4xl mx-auto">
+                    <p class="text-xl sm:text-2xl md:text-3xl lg:text-4xl text-noma-green mb-8 font-bold">
+                        Sales del algoritmo, entras en ti.
+                    </p>
+                    
+                    <p class="text-lg sm:text-xl md:text-2xl text-gray-300 mb-12 leading-relaxed">
+                        Un ritual simple para aterrizar en medio del ruido.<br>
+                        <span class="text-noma-cyan">CBD puro, sin nicotina, sin químicos.</span>
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Escape del Algoritmo Button -->
+            <div class="mb-16">
+                <a 
+                    href="#preorder"
+                    class="escape-button"
+                >
+                    ¿Estás listo?
+                </a>
+            </div>
+            
+        </div>
+        
+        <!-- Scroll Indicator - Organic Position -->
+        <div class="absolute bottom-12 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-8 h-8 text-noma-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- DOOM-STYLE ALGORITHM ESCAPE GAME -->
+    <div id="gameContainer" class="game-container">
+        <div class="game-maze" id="gameMaze">
+            <!-- Crosshair -->
+            <div class="crosshair"></div>
+            
+            <!-- Muzzle Flash -->
+            <div class="muzzle-flash" id="muzzleFlash"></div>
+            
+            <!-- Game Instructions -->
+            <div class="game-instructions" id="gameInstructions">
+                <h2>💀 ALGORITHM ESCAPE</h2>
+                <p>🎵 La música te guiará</p>
+                <p>🖱️ Apunta y dispara a los algoritmos</p>
+                <p>🤖 Destruye el sistema</p>
+                <p>💚 NøMA te da munición</p>
+                <button class="escape-button" onclick="startGame()">INICIAR MISIÓN</button>
+            </div>
+            
+            <!-- Game UI -->
+            <div class="game-ui" id="gameUI" style="display: none;">
+                <div class="game-stats">
+                    <div class="stat">
+                        <span class="stat-label">ALGORITMOS DESTRUIDOS:</span>
+                        <span id="enemiesDestroyed" class="stat-value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">MUNICIÓN:</span>
+                        <span id="ammo" class="stat-value">30</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">TIEMPO:</span>
+                        <span id="gameTime" class="stat-value">0:00</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Game Overlay -->
+            <div class="game-overlay" id="gameOverlay" style="display: none;">
+                <div class="victory-message">
+                    <h2>🎉 ¡SISTEMA DESTRUIDO!</h2>
+                    <p>Has eliminado <span id="finalScore">0</span> algoritmos</p>
+                    <p>Bienvenido a NøMA</p>
+                    <p>Fuera del algoritmo</p>
+                    <button class="escape-button" onclick="closeGame()">CONTINUAR</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCROLLYTELLING NØMA — Desorden ordenado -->
+    <section id="scrolly" class="py-24 px-4 bg-gradient-to-b from-black via-gray-900 to-black relative overflow-hidden">
+        <!-- background motas -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute top-24 left-10 w-14 h-14 bg-noma-green/10 rounded-full blur-md"></div>
+            <div class="absolute top-56 right-20 w-10 h-10 bg-noma-magenta/10 rounded-full blur-md"></div>
+            <div class="absolute bottom-40 left-1/4 w-16 h-16 bg-noma-cyan/10 rounded-full blur-md"></div>
+            <div class="absolute bottom-16 right-8 w-8 h-8 bg-noma-yellow/10 rounded-full blur-md"></div>
+        </div>
+
+        <div class="max-w-6xl mx-auto relative z-10 space-y-20">
+            <!-- CAP. 0 -->
+            <div class="grid md:grid-cols-12 gap-8 items-start">
+                <div class="md:col-span-5 transform -rotate-2">
+                    <h2 class="text-4xl md:text-6xl font-black leading-tight handwritten-text">
+                        CAP. 0 — <span class="glitch-text text-red-500" data-text="RUIDO">RUIDO</span>
+                    </h2>
+                    <p class="mt-6 text-gray-300 text-lg md:text-xl storyboard-text">
+                        Notificaciones. Pestañas abiertas. Semáforo en verde y tú en rojo. 
+                    </p>
+                    <div class="mt-6">
+                        <span class="switch-on">Piloto automático: ON</span>
+                    </div>
+                    <div class="mt-6 inline-block px-3 py-1 text-xs font-bold uppercase tracking-widest bg-noma-yellow text-black rounded storyboard-text">Sticker: En medio del ruido, aterriza.</div>
+                </div>
+                <div class="md:col-span-7 transform rotate-1 relative">
+                    <div class="story-image rotate-1 vintage-filter">
+                        <img src="/atmosfera/loop.png" alt="Ruido y prisa">
+                        <div class="tape-effect"></div>
+                    </div>
+                    <div class="handwritten-note" style="top: -20px; right: -30px;">
+                        "Todos atrapados en sus pantallas..."
+                    </div>
+                    <div class="connection-line" style="top: 50%; left: 0; width: 100px; transform: rotate(15deg);"></div>
+                </div>
+            </div>
+
+            <!-- CAP. 1 -->
+            <div class="grid md:grid-cols-12 gap-8 items-start">
+                <div class="md:col-span-7 order-2 md:order-1 transform -rotate-1 relative">
+                    <div class="story-image rotate-2 vintage-filter">
+                        <img src="/atmosfera/metro.png" alt="Metro — todos en pantalla, uno presente">
+                        <div class="tape-effect"></div>
+                    </div>
+                    <div class="handwritten-note" style="top: -10px; left: -40px;">
+                        "¡Ella mira la cámara!"
+                    </div>
+                    <div class="connection-line" style="top: 40%; right: 0; width: 80px; transform: rotate(-20deg);"></div>
+                </div>
+                <div class="md:col-span-5 order-1 md:order-2 transform rotate-2">
+                    <h3 class="text-3xl md:text-5xl font-black handwritten-text">CAP. 1 — La excepción</h3>
+                    <p class="mt-6 text-gray-300 text-lg md:text-xl storyboard-text">En el metro: todos miran el celular. <span class="text-noma-green font-semibold">Uno mira la realidad.</span> No corre… aterriza.</p>
+                    <p class="mt-2 text-sm text-gray-500 storyboard-text">Ese es NøMA.</p>
+                    <div class="mt-6">
+                        <span class="switch-off">Piloto automático: OFF</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CAP. 2 — CALLE -->
+            <div class="grid md:grid-cols-12 gap-8 items-start">
+                <div class="md:col-span-5 transform -rotate-2">
+                    <h3 class="text-3xl md:text-5xl font-black handwritten-text">CAP. 2 — La calle</h3>
+                    <p class="mt-6 text-gray-300 text-lg md:text-xl storyboard-text">
+                        Multitud apresurada, todos mirando el suelo. La mente quiere irse al correo. <span class="font-semibold">No la dejas.</span><br>
+                        <span class="text-noma-cyan font-semibold">Para. Inspira. Exhala.</span> Estás acá.
+                    </p>
+                </div>
+                <div class="md:col-span-7 transform rotate-1 relative">
+                    <div class="story-image rotate-3 vintage-filter">
+                        <img src="/atmosfera/traje.png" alt="Hombre de traje caminando feliz en calle transitada">
+                        <div class="tape-effect"></div>
+                    </div>
+                    <div class="handwritten-note" style="bottom: -30px; right: -20px;">
+                        "Corbata verde = NøMA"
+                    </div>
+                    <div class="connection-line" style="top: 60%; left: 0; width: 120px; transform: rotate(25deg);"></div>
+                </div>
+            </div>
+
+            <!-- CAP. 3 — CLASE -->
+            <div class="grid md:grid-cols-12 gap-8 items-start">
+                <div class="md:col-span-7 transform -rotate-1 relative">
+                    <div class="story-image rotate-4 vintage-filter">
+                        <img src="/atmosfera/sala clases.png" alt="Sala de clases — cabeza arriba, presente">
+                        <div class="tape-effect"></div>
+                    </div>
+                    <div class="handwritten-note" style="top: -15px; left: -25px;">
+                        "Polo rosa = presente"
+                    </div>
+                    <div class="connection-line" style="top: 30%; right: 0; width: 90px; transform: rotate(-15deg);"></div>
+                </div>
+                <div class="md:col-span-5 transform rotate-2">
+                    <h3 class="text-3xl md:text-5xl font-black handwritten-text">CAP. 3 — La clase</h3>
+                    <p class="mt-6 text-gray-300 text-lg md:text-xl storyboard-text">
+                        Silencio tenso. Lápices que raspan. Alguien <span class="font-semibold">levanta la cabeza</span>: presente.  
+                        No copias el futuro. <span class="text-noma-green font-semibold">Lo creas.</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- CAP. 4 — GYM -->
+            <div class="grid md:grid-cols-12 gap-8 items-start">
+                <div class="md:col-span-5 transform -rotate-2">
+                    <h3 class="text-3xl md:text-5xl font-black handwritten-text">CAP. 4 — El gym</h3>
+                    <p class="mt-6 text-gray-300 text-lg md:text-xl storyboard-text">El algoritmo se cansa. <span class="font-semibold">Tú no.</span> Última serie: <span class="text-noma-yellow font-semibold">calma.</span></p>
+                </div>
+                <div class="md:col-span-7 transform rotate-1 relative">
+                    <div class="story-image rotate-5 vintage-filter">
+                        <img src="/atmosfera/gym.png" alt="Gimnasio — calma en la última serie">
+                        <div class="tape-effect"></div>
+                    </div>
+                    <div class="handwritten-note" style="bottom: -25px; left: -35px;">
+                        "Calma en el caos"
+                    </div>
+                    <div class="connection-line" style="top: 50%; right: 0; width: 100px; transform: rotate(-30deg);"></div>
+                </div>
+            </div>
+
+            <!-- CAP. 5 — EL RITUAL -->
+            <div class="grid md:grid-cols-12 gap-8 items-start">
+                <div class="md:col-span-7 transform -rotate-1 relative">
+                    <div class="story-image rotate-6 vintage-filter">
+                        <img src="/atmosfera/campaña.png" alt="NøMA Vaporizer — El ritual">
+                        <div class="tape-effect"></div>
+                    </div>
+                    <div class="handwritten-note" style="top: -20px; right: -30px;">
+                        "¡El ritual NøMA!"
+                    </div>
+                    <div class="connection-line" style="top: 40%; left: 0; width: 110px; transform: rotate(20deg);"></div>
+                </div>
+                <div class="md:col-span-5 transform rotate-2">
+                    <h3 class="text-3xl md:text-5xl font-black handwritten-text">CAP. 5 — El ritual</h3>
+                    <p class="mt-6 text-gray-300 text-lg md:text-xl storyboard-text">
+                        No es magia. Es gesto. Pequeño, urbano, discreto.  
+                        <span class="text-noma-cyan font-semibold">CBD puro. Sin nicotina.</span>
+                    </p>
+                    <ul class="mt-6 space-y-2 text-gray-300 storyboard-text">
+                        <li>✓ 100% natural</li>
+                        <li>✓ Libre de tóxicos</li>
+                        <li>✓ Completamente legal en Chile*</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- KARAOKE SECTION -->
+            <!-- WINAMP-STYLE KARAOKE PLAYER -->
+            <div class="winamp-player">
+                <div class="winamp-header">
+                    <div class="winamp-title">NøMA - Fuera del Algoritmo</div>
+                    <div class="winamp-controls">
+                        <button class="winamp-btn minimize">_</button>
+                        <button class="winamp-btn maximize">□</button>
+                        <button class="winamp-btn close">×</button>
+                    </div>
+                </div>
+                
+                <div class="winamp-display">
+                    <div class="winamp-visualizer">
+                        <div class="visualizer-bar"></div>
+                        <div class="visualizer-bar"></div>
+                        <div class="visualizer-bar"></div>
+                        <div class="visualizer-bar"></div>
+                        <div class="visualizer-bar"></div>
+                        <div class="visualizer-bar"></div>
+                        <div class="visualizer-bar"></div>
+                        <div class="visualizer-bar"></div>
+                    </div>
+                    <div class="winamp-time" id="winampTime">00:00 / 00:00</div>
+                </div>
+                
+                <div class="winamp-controls-panel">
+                    <div class="winamp-buttons">
+                        <button class="winamp-btn prev" title="Anterior">
+                            <svg viewBox="0 0 24 24" width="14" height="14">
+                                <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" fill="currentColor"/>
+                            </svg>
+                        </button>
+                        <button class="winamp-btn play" id="winampPlayBtn" title="Play/Pause">
+                            <svg viewBox="0 0 24 24" width="14" height="14">
+                                <path d="M8 5v14l11-7z" fill="currentColor"/>
+                            </svg>
+                        </button>
+                        <button class="winamp-btn next" title="Siguiente">
+                            <svg viewBox="0 0 24 24" width="14" height="14">
+                                <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" fill="currentColor"/>
+                            </svg>
+                        </button>
+                        <button class="winamp-btn stop" title="Stop">
+                            <svg viewBox="0 0 24 24" width="14" height="14">
+                                <rect x="6" y="6" width="12" height="12" fill="currentColor"/>
+                            </svg>
+                        </button>
+                        <button class="winamp-btn eject" title="Eject">
+                            <svg viewBox="0 0 24 24" width="14" height="14">
+                                <path d="M5 17h14v2H5zm7-12L5.33 15h13.34z" fill="currentColor"/>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <div class="winamp-progress">
+                        <div class="progress-track" id="progressTrack">
+                            <div class="progress-bar" id="winampProgress"></div>
+                            <div class="progress-handle" id="winampHandle"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="winamp-volume">
+                        <span class="volume-label">VOL</span>
+                        <div class="volume-track" id="volumeTrack">
+                            <div class="volume-bar" id="winampVolume"></div>
+                            <div class="volume-handle" id="winampVolumeHandle"></div>
+                        </div>
+                        <button class="winamp-btn mute" id="winampMuteBtn" title="Mute">
+                            <svg viewBox="0 0 24 24" width="14" height="14">
+                                <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" fill="currentColor"/>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <div class="winamp-options">
+                        <button class="winamp-btn shuffle" title="Shuffle">
+                            <svg viewBox="0 0 24 24" width="14" height="14">
+                                <path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z" fill="currentColor"/>
+                            </svg>
+                        </button>
+                        <button class="winamp-btn repeat" title="Repeat">
+                            <svg viewBox="0 0 24 24" width="14" height="14">
+                                <path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z" fill="currentColor"/>
+                            </svg>
+                        </button>
+                        <button class="winamp-btn download" title="Download" onclick="downloadAudio()">
+                            <svg viewBox="0 0 24 24" width="14" height="14">
+                                <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" fill="currentColor"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <audio id="winampAudio" preload="metadata">
+                    <source src="/Fuera del Algoritmo.mp3" type="audio/mpeg">
+                    <track kind="subtitles" src="/api/transcribe?url=/Fuera del Algoritmo.mp3" default>
+                </audio>
+                
+                <div class="winamp-lyrics">
+                    <div class="lyrics-container">
+                        <div class="lyrics-line" data-time="28">Pantallas encendidas, rostros apagados</div>
+                        <div class="lyrics-line" data-time="41">Calles programadas, sueños encerrados</div>
+                        <div class="lyrics-line" data-time="53">Pero en tus ojos brilla, la verdad escondida</div>
+                        <div class="lyrics-line" data-time="64">Sé NOMA… oh-oh-oh Fuera del algoritmo</div>
+                        <div class="lyrics-line" data-time="76">Sé NOMA… oh-oh-oh Lo que nadie predijo</div>
+                        <div class="lyrics-line" data-time="90">El mundo calculado, respira en silencio</div>
+                        <div class="lyrics-line" data-time="103">Tú caminas distinto, rompiendo el tiempo</div>
+                        <div class="lyrics-line" data-time="114">Pero en tus ojos brilla, la verdad escondida</div>
+                        <div class="lyrics-line" data-time="125">Sé NOMA… oh-oh-oh Fuera del algoritmo</div>
+                        <div class="lyrics-line" data-time="137">Sé NOMA… oh-oh-oh Lo que nadie predijo</div>
+                        <div class="lyrics-line" data-time="151">Todos siguen líneas en la oscuridad</div>
+                        <div class="lyrics-line" data-time="164">tú despiertas libre, sin mirar atrás</div>
+                        <div class="lyrics-line" data-time="172">Sé NOMA… oh-oh-oh Fuera del algoritmo</div>
+                        <div class="lyrics-line" data-time="184">Sé NOMA… oh-oh-oh Lo que nadie predijo</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CAP. 6 — ELEGIR + CTA -->
+            <div class="text-center">
+                <p class="text-xl md:text-2xl text-gray-300 storyboard-text">
+                    El mundo predice. <span class="font-semibold">Tú decides.</span>
+                </p>
+                <h3 class="mt-4 text-3xl md:text-5xl font-black handwritten-text">NøMA. <span class="glitch-text" data-text="Fuera del algoritmo">Fuera del algoritmo</span>.</h3>
+                <p class="mt-6 text-lg text-gray-300 storyboard-text">NøMA Vape — <span class="font-bold">$19.990 CLP + envío</span></p>
+                <button onclick="scrollToPreOrder()" class="mt-8 btn-noma">Reservar mi NøMA — $19.990 + envío</button>
+                <div class="mt-4 text-xs text-gray-500 storyboard-text">El costo de envío se calcula antes de pagar. Envío a todo Chile.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof Section -->
+    <section class="py-12 px-4 bg-gradient-to-b from-black to-gray-900">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl sm:text-4xl font-bold mb-8">
+                <div class="inline-block px-4 py-2 bg-red-500 text-white text-sm font-bold rounded border-2 border-red-400 shadow-lg">
+                    La Primera pre-venta agotada
+                </div>
+            </h2>
+            
+            <div class="bg-gradient-to-r from-noma-green/10 to-noma-yellow/10 border border-noma-green rounded-lg p-6 mb-8">
+                <h3 class="text-2xl font-bold text-noma-green mb-3">SEGUNDA PRE-VENTA</h3>
+                <p class="text-4xl font-black text-white mb-2">2.000 unidades<br>disponibles</p>
+            </div>
+            
+            <div class="flex justify-center">
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-noma-green mb-2">1,247</div>
+                    <p class="text-gray-400">Personas ya reservaron</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pre-order Section -->
+    <section id="preorder" class="py-20 px-4 bg-gradient-to-b from-gray-900 via-black to-gray-900">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-8">
+                <span class="text-noma-green">SÉ ÚNICO,</span>
+                <span class="text-noma-yellow"> ESPECIAL Y</span>
+                <span class="text-noma-magenta"> AUTÉNTICO.</span>
+                <br>
+                <span class="text-noma-cyan text-2xl sm:text-3xl md:text-4xl">SÉ NØMA.</span>
+            </h2>
+            
+            <!-- NøMA Vapes Image -->
+            <div class="mb-8">
+                <div class="max-w-2xl mx-auto">
+                    <img src="/images/vapes.png" alt="NøMA Vapes" class="w-full h-auto object-contain mx-auto rounded-lg shadow-lg transform -rotate-1">
+                </div>
+            </div>
+            
+            <!-- Countdown Timer -->
+            <div class="mb-12">
+                <p class="text-lg sm:text-xl text-gray-400 mb-6">Fecha de cierre 01 de Octubre a las 23:59</p>
+                <div class="flex justify-center gap-4 sm:gap-8 md:gap-12 mb-8">
+                    <div class="text-center">
+                        <div id="days" class="text-3xl sm:text-4xl md:text-6xl font-black countdown-digit mb-2">10</div>
+                        <div class="text-sm sm:text-lg font-semibold text-gray-400">DÍAS</div>
+                    </div>
+                    <div class="text-center">
+                        <div id="hours" class="text-3xl sm:text-4xl md:text-6xl font-black countdown-digit mb-2">0</div>
+                        <div class="text-sm sm:text-lg font-semibold text-gray-400">HORAS</div>
+                    </div>
+                    <div class="text-center">
+                        <div id="minutes" class="text-3xl sm:text-4xl md:text-6xl font-black countdown-digit mb-2">0</div>
+                        <div class="text-sm sm:text-lg font-semibold text-gray-400">MIN</div>
+                    </div>
+                    <div class="text-center">
+                        <div id="seconds" class="text-3xl sm:text-4xl md:text-6xl font-black countdown-digit mb-2">0</div>
+                        <div class="text-sm sm:text-lg font-semibold text-gray-400">SEG</div>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="text-lg sm:text-xl text-gray-300 mb-12 max-w-3xl mx-auto">
+                Reserva tu NøMA ahora. Sé parte de la revolución del CBD.<br>
+                Recibe notificación cuando esté disponible.
+            </p>
+            
+            <!-- Pre-order Form -->
+            <div class="bg-gradient-to-r from-noma-green/10 to-noma-yellow/10 border border-noma-green rounded-lg p-8 max-w-2xl mx-auto">
+                <form id="preorderForm" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <input 
+                                type="text" 
+                                id="firstName" 
+                                name="firstName" 
+                                placeholder="Nombre" 
+                                class="w-full bg-black/50 border border-noma-green rounded-lg p-4 text-white focus:border-noma-yellow focus:outline-none"
+                                required
+                            />
+                        </div>
+                        <div>
+                            <input 
+                                type="text" 
+                                id="lastName" 
+                                name="lastName" 
+                                placeholder="Apellido" 
+                                class="w-full bg-black/50 border border-noma-green rounded-lg p-4 text-white focus:border-noma-yellow focus:outline-none"
+                                required
+                            />
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            placeholder="Email" 
+                            class="w-full bg-black/50 border border-noma-green rounded-lg p-4 text-white focus:border-noma-yellow focus:outline-none"
+                            required
+                        />
+                    </div>
+                    
+                    <div>
+                        <select id="product" name="product" class="w-full bg-black/50 border border-noma-green rounded-lg p-4 text-white focus:border-noma-yellow focus:outline-none" required>
+                            <option value="">Selecciona tu NøMA</option>
+                            <option value="boost">NøMA Boost - Energía & Focus</option>
+                            <option value="dream">NøMA Dream - Calma & Descanso</option>
+                            <option value="ease">NøMA Ease - Alivio & Bienestar</option>
+                        </select>
+                    </div>
+                    
+                    <button 
+                        type="submit" 
+                        class="btn-noma w-full text-lg py-4"
+                    >
+                        RESERVAR MI NøMA - $19.990 CLP + envío
+                    </button>
+                </form>
+                
+                <p class="text-sm text-gray-500 mt-6">
+                    * Precio de pre-venta. Envío calculado antes de pagar.<br>
+                    Te notificaremos cuando tu NøMA esté listo para despacho.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 bg-black border-t border-noma-green">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="mb-8">
+                <img 
+                    src="/images/logo.png" 
+                    alt="NøMA Logo" 
+                    class="w-24 h-auto mx-auto mb-4"
+                />
+                <p class="text-noma-green font-bold text-lg">NøMA. Fuera del algoritmo.</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-4 mb-8 text-sm text-gray-500">
+                <span>CBD puro sin nicotina</span>
+                <span>•</span>
+                <span>100% natural</span>
+                <span>•</span>
+                <span>Completamente legal</span>
+                <span>•</span>
+                <span>Santiago, Chile</span>
+            </div>
+            
+            <!-- Social Media Icons -->
+            <div class="flex justify-center gap-6 mb-8">
+                <a href="https://www.instagram.com/nomavape.cl" target="_blank" class="text-noma-green hover:text-noma-yellow transition-colors duration-300 transform hover:scale-110">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                </a>
+                <a href="https://www.facebook.com/nomavape.cl" target="_blank" class="text-noma-green hover:text-noma-yellow transition-colors duration-300 transform hover:scale-110">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                    </svg>
+                </a>
+                <a href="https://www.tiktok.com/@nomavape.cl" target="_blank" class="text-noma-green hover:text-noma-yellow transition-colors duration-300 transform hover:scale-110">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                    </svg>
+                </a>
+            </div>
+            
+            <p class="text-xs text-gray-600">
+                © 2025 NøMA. Todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Chat Widget -->
+    <div id="chatWidget" class="fixed bottom-6 right-6 z-50 hidden">
+        <div class="bg-black border-2 border-noma-green rounded-lg shadow-2xl w-80 h-96 flex flex-col">
+            <!-- Chat Header -->
+            <div class="bg-noma-green text-black p-3 rounded-t-lg flex justify-between items-center">
+                <h3 class="font-bold">NøMA Assistant</h3>
+                <button id="closeChat" class="text-black hover:text-gray-600">✕</button>
+            </div>
+            
+            <!-- Chat Messages -->
+            <div id="chatMessages" class="flex-1 p-4 overflow-y-auto text-sm text-gray-300 space-y-2">
+                <div class="text-noma-green font-semibold">¡Hola! Soy tu asistente NøMA. ¿En qué puedo ayudarte?</div>
+            </div>
+            
+            <!-- Chat Input -->
+            <div class="p-3 border-t border-gray-700">
+                <div class="flex space-x-2">
+                    <input 
+                        type="text" 
+                        id="chatInput" 
+                        placeholder="Escribe tu pregunta..."
+                        class="flex-1 bg-gray-800 text-white px-3 py-2 rounded border border-gray-600 focus:border-noma-green focus:outline-none"
+                    >
+                    <button id="sendMessage" class="bg-noma-green text-black px-4 py-2 rounded hover:bg-noma-yellow transition-colors">
+                        Enviar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Popup -->
+    <div id="gamePopup" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-black border-2 border-noma-green rounded-lg shadow-2xl w-full max-w-4xl h-[80vh] relative">
+            <!-- Close Button -->
+            <button id="closeGamePopup" class="absolute top-4 right-4 text-noma-green hover:text-noma-yellow transition-colors z-10">
+                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                </svg>
+            </button>
+            
+            <!-- Game Frame -->
+            <iframe 
+                id="gameFrame"
+                src=""
+                class="w-full h-full rounded-lg"
+                frameborder="0"
+                allowfullscreen
+            ></iframe>
+        </div>
+    </div>
+
+    <!-- Floating Game Button -->
+    <div id="floatingGameButton" class="fixed bottom-6 left-6 z-40 hidden">
+        <div class="bg-black/90 backdrop-blur-sm border-2 border-noma-green rounded-lg p-4 shadow-2xl max-w-xs">
+            <p class="text-noma-green text-sm font-semibold mb-3">
+                ¿Quieres ayudar a más personas a despertar?
+            </p>
+            <button 
+                id="gamePopupButton"
+                class="w-full bg-noma-green text-black py-2 px-4 rounded-lg font-bold hover:bg-noma-yellow transition-colors"
+            >
+                ¡Vamos!
+            </button>
+        </div>
+    </div>
+
+    <!-- Chat Toggle Button -->
+    <button id="chatToggle" class="fixed bottom-6 right-6 bg-noma-green text-black w-14 h-14 rounded-full shadow-lg hover:bg-noma-yellow transition-colors z-40 flex items-center justify-center">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h4l4 4 4-4h4c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+        </svg>
+    </button>
+
+    <!-- Scripts -->
+    <script>
+        // ZOMBIE AWAKENING GAME VARIABLES
+        let gameStarted = false;
+        let zombies = [];
+        let smokeBullets = [];
+        let powerUps = [];
+        let gameAudio = null;
+        let zombiesAwakened = 0;
+        let gameStartTime = 0;
+        let smokeAmmo = 30;
+        let gameInterval;
+        let mouseX = 0;
+        let mouseY = 0;
+        
+        // WINAMP KARAOKE VARIABLES
+        let winampAudio = null;
+        let winampIsPlaying = false;
+        let winampInterval;
+        let currentVolume = 0.8;
+        let isMuted = false;
+        
+        // Countdown Timer
+        function updateCountdown() {
+            // Fecha objetivo: 01 de Octubre 2025 a las 23:59
+            const targetDate = new Date('2025-10-01T23:59:59');
+            
+            const now = new Date().getTime();
+            const distance = targetDate.getTime() - now;
+            
+            if (distance > 0) {
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                // Actualizar con efectos visuales
+                updateCountdownDigit('days', days);
+                updateCountdownDigit('hours', hours);
+                updateCountdownDigit('minutes', minutes);
+                updateCountdownDigit('seconds', seconds);
+            } else {
+                // Si ya pasó la fecha, mostrar 0
+                document.getElementById('days').textContent = '0';
+                document.getElementById('hours').textContent = '0';
+                document.getElementById('minutes').textContent = '0';
+                document.getElementById('seconds').textContent = '0';
+            }
+        }
+        
+        function updateCountdownDigit(elementId, newValue) {
+            const element = document.getElementById(elementId);
+            const currentValue = element.textContent;
+            
+            if (currentValue !== newValue.toString()) {
+                // Agregar efecto visual
+                element.classList.add('updating');
+                
+                // Actualizar valor
+                element.textContent = newValue;
+                
+                // Remover efecto después de la animación
+                setTimeout(() => {
+                    element.classList.remove('updating');
+                }, 300);
+            }
+        }
+        
+        // Update countdown every second
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // FLOATING GAME BUTTON - Aparece al final del scroll
+        const floatingGameButton = document.getElementById('floatingGameButton');
+        let gameButtonShown = false;
+
+        function checkScrollPosition() {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const windowHeight = window.innerHeight;
+            const documentHeight = document.documentElement.scrollHeight;
+            
+            // Mostrar cuando el usuario ha scrolleado el 80% de la página
+            const scrollPercentage = (scrollTop + windowHeight) / documentHeight;
+            
+            if (scrollPercentage > 0.8 && !gameButtonShown) {
+                floatingGameButton.classList.remove('hidden');
+                gameButtonShown = true;
+                
+                // Animación de entrada
+                setTimeout(() => {
+                    floatingGameButton.style.transform = 'translateX(0)';
+                    floatingGameButton.style.opacity = '1';
+                }, 100);
+            }
+        }
+
+        // Inicializar posición del botón (fuera de pantalla)
+        floatingGameButton.style.transform = 'translateX(-100%)';
+        floatingGameButton.style.opacity = '0';
+        floatingGameButton.style.transition = 'all 0.5s ease-out';
+
+        // GAME POPUP FUNCTIONALITY
+        const gamePopupButton = document.getElementById('gamePopupButton');
+        const gamePopup = document.getElementById('gamePopup');
+        const closeGamePopup = document.getElementById('closeGamePopup');
+        const gameFrame = document.getElementById('gameFrame');
+
+        gamePopupButton.addEventListener('click', () => {
+            gameFrame.src = 'game.html';
+            gamePopup.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeGamePopup.addEventListener('click', () => {
+            gamePopup.classList.add('hidden');
+            gameFrame.src = '';
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close popup when clicking outside
+        gamePopup.addEventListener('click', (e) => {
+            if (e.target === gamePopup) {
+                gamePopup.classList.add('hidden');
+                gameFrame.src = '';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Escuchar scroll para mostrar botón
+        window.addEventListener('scroll', checkScrollPosition);
+
+        // CHAT WIDGET FUNCTIONALITY
+        const chatToggle = document.getElementById('chatToggle');
+        const chatWidget = document.getElementById('chatWidget');
+        const closeChat = document.getElementById('closeChat');
+        const chatInput = document.getElementById('chatInput');
+        const sendMessage = document.getElementById('sendMessage');
+        const chatMessages = document.getElementById('chatMessages');
+
+        chatToggle.addEventListener('click', () => {
+            chatWidget.classList.toggle('hidden');
+        });
+
+        closeChat.addEventListener('click', () => {
+            chatWidget.classList.add('hidden');
+        });
+
+        sendMessage.addEventListener('click', sendChatMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendChatMessage();
+            }
+        });
+
+        async function sendChatMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            // Add user message
+            addMessage(message, 'user');
+            chatInput.value = '';
+
+            // Show typing indicator
+            const typingId = addMessage('Escribiendo...', 'assistant', true);
+
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ message })
+                });
+
+                const data = await response.json();
+                
+                // Remove typing indicator
+                document.getElementById(typingId).remove();
+                
+                // Add assistant response
+                addMessage(data.response, 'assistant');
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById(typingId).remove();
+                addMessage('Lo siento, hubo un error. Inténtalo de nuevo.', 'assistant');
+            }
+        }
+
+        function addMessage(text, sender, isTyping = false) {
+            const messageId = 'msg-' + Date.now();
+            const messageDiv = document.createElement('div');
+            messageDiv.id = messageId;
+            messageDiv.className = `p-2 rounded ${
+                sender === 'user' 
+                    ? 'bg-noma-green text-black ml-8' 
+                    : 'bg-gray-700 text-gray-300 mr-8'
+            }`;
+            messageDiv.textContent = text;
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            return messageId;
+        }
+        
+        // DOOM-STYLE GAME FUNCTIONS
+        function startGame() {
+            if (gameStarted) return;
+            
+            gameStarted = true;
+            document.getElementById('gameInstructions').style.display = 'none';
+            document.getElementById('gameUI').style.display = 'block';
+            
+            // Start karaoke audio
+            const winampAudio = document.getElementById('winampAudio');
+            if (winampAudio) {
+                winampAudio.play();
+            }
+            
+            // Create game elements
+            createZombies();
+            createPowerUps();
+            
+            // Start game loop
+            gameStartTime = Date.now();
+            gameInterval = setInterval(gameLoop, 50);
+            
+            // Update stats
+            updateGameStats();
+        }
+        
+        function createZombies() {
+            const gameMaze = document.getElementById('gameMaze');
+            const numZombies = 10;
+            
+            for (let i = 0; i < numZombies; i++) {
+                const zombie = document.createElement('div');
+                zombie.className = 'zombie';
+                zombie.style.left = Math.random() * (window.innerWidth - 40) + 'px';
+                zombie.style.top = Math.random() * (window.innerHeight - 40) + 'px';
+                gameMaze.appendChild(zombie);
+                zombies.push(zombie);
+            }
+        }
+        
+        function createPowerUps() {
+            const gameMaze = document.getElementById('gameMaze');
+            const numPowerUps = 5;
+            
+            for (let i = 0; i < numPowerUps; i++) {
+                const powerUp = document.createElement('div');
+                powerUp.className = 'power-up';
+                powerUp.style.left = Math.random() * (window.innerWidth - 30) + 'px';
+                powerUp.style.top = Math.random() * (window.innerHeight - 30) + 'px';
+                powerUp.onclick = () => collectPowerUp(powerUp);
+                gameMaze.appendChild(powerUp);
+                powerUps.push(powerUp);
+            }
+        }
+        
+        function gameLoop() {
+            updateGameStats();
+            moveZombies();
+            moveSmokeBullets();
+            checkCollisions();
+            
+            // Check win condition
+            if (zombiesAwakened >= zombies.length) {
+                showVictory();
+            }
+            
+            // Check if music ended
+            const winampAudio = document.getElementById('winampAudio');
+            if (winampAudio && winampAudio.ended) {
+                showVictory();
+            }
+        }
+        
+        function updateGameStats() {
+            const currentTime = Date.now();
+            const elapsed = Math.floor((currentTime - gameStartTime) / 1000);
+            const minutes = Math.floor(elapsed / 60);
+            const seconds = elapsed % 60;
+            
+            document.getElementById('zombiesAwakened').textContent = zombiesAwakened;
+            document.getElementById('gameTime').textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            document.getElementById('smokeAmmo').textContent = smokeAmmo;
+        }
+        
+        function moveZombies() {
+            zombies.forEach(zombie => {
+                if (zombie.classList.contains('awakened')) return;
+                
+                // Move zombies randomly (zombie shuffle)
+                const zombieRect = zombie.getBoundingClientRect();
+                const randomX = (Math.random() - 0.5) * 2;
+                const randomY = (Math.random() - 0.5) * 2;
+                
+                const newX = Math.max(0, Math.min(window.innerWidth - 40, zombieRect.left + randomX));
+                const newY = Math.max(0, Math.min(window.innerHeight - 40, zombieRect.top + randomY));
+                
+                zombie.style.left = newX + 'px';
+                zombie.style.top = newY + 'px';
+            });
+        }
+        
+        function moveSmokeBullets() {
+            smokeBullets.forEach((bullet, index) => {
+                const bulletRect = bullet.getBoundingClientRect();
+                const speed = 6;
+                const angle = parseFloat(bullet.dataset.angle);
+                
+                const newX = bulletRect.left + Math.cos(angle) * speed;
+                const newY = bulletRect.top + Math.sin(angle) * speed;
+                
+                bullet.style.left = newX + 'px';
+                bullet.style.top = newY + 'px';
+                
+                // Remove bullet if out of bounds
+                if (newX < 0 || newX > window.innerWidth || newY < 0 || newY > window.innerHeight) {
+                    bullet.remove();
+                    smokeBullets.splice(index, 1);
+                }
+            });
+        }
+        
+        function checkCollisions() {
+            smokeBullets.forEach((bullet, bulletIndex) => {
+                const bulletRect = bullet.getBoundingClientRect();
+                
+                zombies.forEach((zombie, zombieIndex) => {
+                    if (zombie.classList.contains('awakened')) return;
+                    
+                    const zombieRect = zombie.getBoundingClientRect();
+                    if (isColliding(bulletRect, zombieRect)) {
+                        // Awaken zombie
+                        zombie.classList.add('awakened');
+                        zombiesAwakened++;
+                        
+                        // Remove bullet
+                        bullet.remove();
+                        smokeBullets.splice(bulletIndex, 1);
+                        
+                        // Remove zombie after animation
+                        setTimeout(() => {
+                            if (zombie.parentNode) {
+                                zombie.parentNode.removeChild(zombie);
+                            }
+                        }, 1000);
+                    }
+                });
+            });
+        }
+        
+        function shoot() {
+            if (smokeAmmo <= 0) return;
+            
+            smokeAmmo--;
+            
+            // Create smoke bullet
+            const gameMaze = document.getElementById('gameMaze');
+            const bullet = document.createElement('div');
+            bullet.className = 'smoke-bullet';
+            bullet.style.left = '50%';
+            bullet.style.top = '50%';
+            bullet.style.transform = 'translate(-50%, -50%)';
+            
+            // Calculate angle from center to mouse
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            const angle = Math.atan2(mouseY - centerY, mouseX - centerX);
+            bullet.dataset.angle = angle;
+            
+            gameMaze.appendChild(bullet);
+            smokeBullets.push(bullet);
+            
+            // Muzzle flash
+            const muzzleFlash = document.getElementById('muzzleFlash');
+            muzzleFlash.classList.add('active');
+            setTimeout(() => {
+                muzzleFlash.classList.remove('active');
+            }, 100);
+        }
+        
+        function collectPowerUp(powerUp) {
+            smokeAmmo += 10;
+            powerUp.style.opacity = '0';
+            setTimeout(() => {
+                if (powerUp.parentNode) {
+                    powerUp.parentNode.removeChild(powerUp);
+                }
+            }, 300);
+        }
+        
+        function showVictory() {
+            clearInterval(gameInterval);
+            gameStarted = false;
+            
+            document.getElementById('finalScore').textContent = zombiesAwakened;
+            document.getElementById('gameOverlay').style.display = 'flex';
+            
+            // Stop audio
+            const winampAudio = document.getElementById('winampAudio');
+            if (winampAudio) {
+                winampAudio.pause();
+                winampAudio.currentTime = 0;
+            }
+        }
+        
+        function closeGame() {
+            // Clear game elements
+            const gameMaze = document.getElementById('gameMaze');
+            gameMaze.innerHTML = `
+                <div class="crosshair"></div>
+                <div class="muzzle-flash" id="muzzleFlash"></div>
+                <div class="game-instructions" id="gameInstructions">
+                    <h2>🧟 ZOMBIE AWAKENING</h2>
+                    <p>🎵 La música te guiará</p>
+                    <p>🖱️ Dispara humo a los zombies</p>
+                    <p>📱 Conviértelos en personas libres</p>
+                    <p>💚 NøMA te da munición</p>
+                    <button class="escape-button" onclick="startGame()">DESPERTAR</button>
+                </div>
+                
+                <div class="game-ui" id="gameUI" style="display: none;">
+                    <div class="game-stats">
+                        <div class="stat">
+                            <span class="stat-label">ZOMBIES DESPERTADOS:</span>
+                            <span id="zombiesAwakened" class="stat-value">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">HUMO:</span>
+                            <span id="smokeAmmo" class="stat-value">30</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">TIEMPO:</span>
+                            <span id="gameTime" class="stat-value">0:00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-overlay" id="gameOverlay" style="display: none;">
+                    <div class="victory-message">
+                        <h2>🎉 ¡ZOMBIES DESPERTADOS!</h2>
+                        <p>Has despertado <span id="finalScore">0</span> zombies</p>
+                        <p>Bienvenido a NøMA</p>
+                        <p>Fuera del algoritmo</p>
+                        <button class="escape-button" onclick="closeGame()">CONTINUAR</button>
+                    </div>
+                </div>
+            `;
+            
+            // Reset variables
+            gameStarted = false;
+            zombies = [];
+            smokeBullets = [];
+            powerUps = [];
+            zombiesAwakened = 0;
+            smokeAmmo = 30;
+            
+            // Hide game
+            document.getElementById('gameContainer').style.display = 'none';
+        }
+        
+        // Mouse controls
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+        
+        document.addEventListener('click', (e) => {
+            if (gameStarted) {
+                shoot();
+            }
+        });
+        
+        // WINAMP KARAOKE FUNCTIONS
+        function initWinamp() {
+            winampAudio = document.getElementById('winampAudio');
+            const playBtn = document.getElementById('winampPlayBtn');
+            const muteBtn = document.getElementById('winampMuteBtn');
+            const progressTrack = document.getElementById('progressTrack');
+            const volumeTrack = document.getElementById('volumeTrack');
+            
+            // Play/Pause button
+            playBtn.addEventListener('click', () => {
+                if (winampIsPlaying) {
+                    winampAudio.pause();
+                    playBtn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+                    winampIsPlaying = false;
+                    clearInterval(winampInterval);
+                } else {
+                    winampAudio.play();
+                    playBtn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" fill="currentColor"/></svg>';
+                    winampIsPlaying = true;
+                    startWinampKaraoke();
+                }
+            });
+            
+            // Mute button
+            muteBtn.addEventListener('click', () => {
+                if (isMuted) {
+                    winampAudio.volume = currentVolume;
+                    muteBtn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" fill="currentColor"/></svg>';
+                    isMuted = false;
+                } else {
+                    winampAudio.volume = 0;
+                    muteBtn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z" fill="currentColor"/></svg>';
+                    isMuted = true;
+                }
+            });
+            
+            // Progress bar
+            progressTrack.addEventListener('click', (e) => {
+                const rect = progressTrack.getBoundingClientRect();
+                const clickX = e.clientX - rect.left;
+                const percentage = clickX / rect.width;
+                winampAudio.currentTime = winampAudio.duration * percentage;
+            });
+            
+            // Volume bar
+            volumeTrack.addEventListener('click', (e) => {
+                const rect = volumeTrack.getBoundingClientRect();
+                const clickX = e.clientX - rect.left;
+                const percentage = clickX / rect.width;
+                currentVolume = Math.max(0, Math.min(1, percentage));
+                if (!isMuted) {
+                    winampAudio.volume = currentVolume;
+                }
+                updateVolumeDisplay();
+            });
+            
+            // Audio events
+            winampAudio.addEventListener('loadedmetadata', () => {
+                updateTimeDisplay();
+            });
+            
+            winampAudio.addEventListener('ended', () => {
+                playBtn.textContent = '▶';
+                winampIsPlaying = false;
+                clearInterval(winampInterval);
+                resetWinampKaraoke();
+            });
+        }
+        
+        function startWinampKaraoke() {
+            const lyrics = document.querySelectorAll('.lyrics-line');
+            
+            winampInterval = setInterval(() => {
+                const currentTime = winampAudio.currentTime;
+                updateTimeDisplay();
+                updateProgressBar();
+                
+                // Update lyrics
+                lyrics.forEach(line => {
+                    const lineTime = parseFloat(line.dataset.time);
+                    const nextLine = Array.from(lyrics).find(l => parseFloat(l.dataset.time) > lineTime);
+                    const nextTime = nextLine ? parseFloat(nextLine.dataset.time) : lineTime + 5;
+                    
+                    if (currentTime >= lineTime && currentTime < nextTime) {
+                        line.classList.add('active');
+                        line.classList.remove('passed');
+                    } else if (currentTime >= nextTime) {
+                        line.classList.remove('active');
+                        line.classList.add('passed');
+                    }
+                });
+            }, 100);
+        }
+        
+        function resetWinampKaraoke() {
+            const lyrics = document.querySelectorAll('.lyrics-line');
+            lyrics.forEach(line => {
+                line.classList.remove('active', 'passed');
+            });
+        }
+        
+        function updateTimeDisplay() {
+            const currentTime = winampAudio.currentTime;
+            const duration = winampAudio.duration;
+            
+            if (duration) {
+                const current = formatTime(currentTime);
+                const total = formatTime(duration);
+                document.getElementById('winampTime').textContent = `${current} / ${total}`;
+            }
+        }
+        
+        function updateProgressBar() {
+            const currentTime = winampAudio.currentTime;
+            const duration = winampAudio.duration;
+            
+            if (duration) {
+                const percentage = (currentTime / duration) * 100;
+                document.getElementById('winampProgress').style.width = percentage + '%';
+                document.getElementById('winampHandle').style.left = percentage + '%';
+            }
+        }
+        
+        function updateVolumeDisplay() {
+            const percentage = currentVolume * 100;
+            document.getElementById('winampVolume').style.width = percentage + '%';
+            document.getElementById('winampVolumeHandle').style.left = percentage + '%';
+        }
+        
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+        
+        function downloadAudio() {
+            const link = document.createElement('a');
+            link.href = '/Fuera del Algoritmo.mp3';
+            link.download = 'NøMA - Fuera del Algoritmo.mp3';
+            link.click();
+        }
+        
+        function isColliding(rect1, rect2) {
+            return rect1.left < rect2.right &&
+                   rect1.right > rect2.left &&
+                   rect1.top < rect2.bottom &&
+                   rect1.bottom > rect2.top;
+        }
+        
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            initWinamp();
+        });
+        
+        // Smooth scroll functions
+        function scrollToScrolly() {
+            document.getElementById('scrolly').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+        
+        function scrollToPreOrder() {
+            document.getElementById('preorder').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+        
+        // Karaoke Player - REMOVED (using Winamp player instead)
+        
+        // Smoke Particles
+        let isMouseDown = false;
+        let smokeInterval;
+        
+        function createSmokeParticle(x, y) {
+            const smokeContainer = document.getElementById('smoke-container');
+            
+            // Create multiple particles for more realistic smoke
+            const particleCount = Math.floor(Math.random() * 4) + 3; // 3-6 particles
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                
+                // Random shape classes
+                const shapes = ['', 'oval', 'wave', 'cloud'];
+                const randomShape = shapes[Math.floor(Math.random() * shapes.length)];
+                particle.className = `smoke-particle ${randomShape}`;
+                
+                // Random offset for each particle
+                const offsetX = (Math.random() - 0.5) * 40;
+                const offsetY = (Math.random() - 0.5) * 20;
+                
+                particle.style.left = (x + offsetX) + 'px';
+                particle.style.top = (y + offsetY) + 'px';
+                particle.style.animationDelay = Math.random() * 0.5 + 's';
+                
+                // Random size variation (bigger)
+                const size = Math.random() * 8 + 15; // 15-23px
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                
+                // Pure white smoke
+                const whiteIntensity = Math.random() * 0.3 + 0.7; // 0.7-1.0
+                particle.style.background = `radial-gradient(circle, rgba(255,255,255,${whiteIntensity}) 0%, rgba(255,255,255,${whiteIntensity * 0.8}) 30%, rgba(255,255,255,${whiteIntensity * 0.6}) 60%, transparent 100%)`;
+                
+                // Random blur for more organic look
+                particle.style.filter = `blur(${Math.random() * 3 + 1}px)`;
+                
+                smokeContainer.appendChild(particle);
+                
+                // Remove particle after animation
+                setTimeout(() => {
+                    if (particle.parentNode) {
+                        particle.parentNode.removeChild(particle);
+                    }
+                }, 6000);
+            }
+        }
+        
+        let currentMouseX = 0;
+        let currentMouseY = 0;
+        
+        function startContinuousSmoke(x, y) {
+            currentMouseX = x;
+            currentMouseY = y;
+            if (smokeInterval) clearInterval(smokeInterval);
+            smokeInterval = setInterval(() => {
+                createSmokeParticle(currentMouseX, currentMouseY);
+            }, 100); // Create smoke every 100ms
+        }
+        
+        function stopContinuousSmoke() {
+            if (smokeInterval) {
+                clearInterval(smokeInterval);
+                smokeInterval = null;
+            }
+        }
+        
+        function updateSmokePosition(x, y) {
+            currentMouseX = x;
+            currentMouseY = y;
+        }
+        
+        // Add mouse events for smoke particles - EN TODO EL SITIO
+        document.addEventListener('mousedown', function(e) {
+            if (!gameStarted) {
+                isMouseDown = true;
+                startContinuousSmoke(e.clientX, e.clientY);
+            }
+        });
+        
+        document.addEventListener('mouseup', function(e) {
+            if (!gameStarted) {
+                isMouseDown = false;
+                stopContinuousSmoke();
+            }
+        });
+        
+        document.addEventListener('mousemove', function(e) {
+            if (!gameStarted && isMouseDown) {
+                updateSmokePosition(e.clientX, e.clientY);
+            }
+        });
+        
+        // Also work on touch devices - EN TODO EL SITIO
+        document.addEventListener('touchstart', function(e) {
+            if (!gameStarted) {
+                isMouseDown = true;
+                const touch = e.touches[0];
+                startContinuousSmoke(touch.clientX, touch.clientY);
+            }
+        });
+        
+        document.addEventListener('touchend', function(e) {
+            if (!gameStarted) {
+                isMouseDown = false;
+                stopContinuousSmoke();
+            }
+        });
+        
+        document.addEventListener('touchmove', function(e) {
+            if (!gameStarted && isMouseDown) {
+                const touch = e.touches[0];
+                updateSmokePosition(touch.clientX, touch.clientY);
+            }
+        });
+        
+        // ESCAPE DEL ALGORITMO GAME
+        
+        // REMOVED DUPLICATE startGame function
+        
+        function createZombies() {
+            const maze = document.getElementById('gameMaze');
+            const zombieCount = 12;
+            
+            for (let i = 0; i < zombieCount; i++) {
+                const zombie = document.createElement('div');
+                zombie.className = 'zombie';
+                zombie.style.left = Math.random() * (window.innerWidth - 50) + 'px';
+                zombie.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+                zombie.dataset.awakened = 'false';
+                maze.appendChild(zombie);
+                zombies.push(zombie);
+            }
+        }
+        
+        // REMOVED createAlgorithms - not needed for zombie game
+        
+        function createPowerUps() {
+            const maze = document.getElementById('gameMaze');
+            const powerUpCount = 4;
+            
+            for (let i = 0; i < powerUpCount; i++) {
+                const powerUp = document.createElement('div');
+                powerUp.className = `power-up ${i % 2 === 0 ? 'noma' : 'coffee'}`;
+                powerUp.style.left = Math.random() * (window.innerWidth - 30) + 'px';
+                powerUp.style.top = Math.random() * (window.innerHeight - 30) + 'px';
+                powerUp.dataset.collected = 'false';
+                maze.appendChild(powerUp);
+                powerUps.push(powerUp);
+            }
+        }
+        
+        // REMOVED DUPLICATE gameLoop function
+        
+        // REMOVED DUPLICATE updateGameStats function
+        
+        // REMOVED moveAlgorithms - not needed for zombie game
+        
+        // REMOVED DUPLICATE checkCollisions function
+        
+        // REMOVED DUPLICATE game functions
+        
+        // REMOVED keyboard controls - not needed for zombie game
+        
+        // Form submission
+        document.getElementById('preorderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Here you would integrate with Mercado Pago
+            console.log('Pre-order data:', data);
+            
+            // Show success message
+            alert('¡Reserva confirmada! Te notificaremos cuando tu NøMA esté listo.');
+        });
+    </script>
+
+    <!-- AI Chat Widget -->
+    <div id="chat-widget" class="fixed bottom-6 right-6 z-50">
+        <div id="chat-toggle" class="w-16 h-16 bg-gradient-to-r from-noma-green to-noma-yellow rounded-full flex items-center justify-center cursor-pointer shadow-lg hover:shadow-xl transition-all duration-300 animate-pulse-neon">
+            <svg class="w-8 h-8 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+            </svg>
+        </div>
+        
+        <div id="chat-container" class="hidden fixed bottom-24 right-6 w-80 h-96 bg-black border border-noma-green rounded-lg shadow-2xl flex flex-col">
+            <div class="bg-gradient-to-r from-noma-green to-noma-yellow p-4 rounded-t-lg">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-black font-bold text-lg">NøMA Assistant</h3>
+                    <button id="chat-close" class="text-black hover:text-gray-700">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-3">
+                <div class="flex items-start space-x-2">
+                    <div class="w-8 h-8 bg-noma-green rounded-full flex items-center justify-center flex-shrink-0">
+                        <span class="text-black text-sm font-bold">N</span>
+                    </div>
+                    <div class="bg-gray-800 rounded-lg p-3 max-w-xs">
+                        <p class="text-white text-sm">¡Hola! Soy tu asistente NøMA. ¿En qué puedo ayudarte?</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-4 border-t border-gray-700">
+                <div class="flex space-x-2">
+                    <input 
+                        type="text" 
+                        id="chat-input" 
+                        placeholder="Escribe tu pregunta..."
+                        class="flex-1 bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-noma-green"
+                    >
+                    <button 
+                        id="chat-send" 
+                        class="bg-noma-green text-black px-4 py-2 rounded-lg hover:bg-noma-yellow transition-colors duration-200"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Chat Widget Functionality
+        const chatToggle = document.getElementById('chat-toggle');
+        const chatContainer = document.getElementById('chat-container');
+        const chatClose = document.getElementById('chat-close');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+        const chatSend = document.getElementById('chat-send');
+        
+        let conversationHistory = [];
+        
+        chatToggle.addEventListener('click', () => {
+            chatContainer.classList.toggle('hidden');
+        });
+        
+        chatClose.addEventListener('click', () => {
+            chatContainer.classList.add('hidden');
+        });
+        
+        function addMessage(content, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `flex items-start space-x-2 ${isUser ? 'flex-row-reverse space-x-reverse' : ''}`;
+            
+            if (!isUser) {
+                messageDiv.innerHTML = `
+                    <div class="w-8 h-8 bg-noma-green rounded-full flex items-center justify-center flex-shrink-0">
+                        <span class="text-black text-sm font-bold">N</span>
+                    </div>
+                    <div class="bg-gray-800 rounded-lg p-3 max-w-xs">
+                        <p class="text-white text-sm">${content}</p>
+                    </div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="w-8 h-8 bg-noma-cyan rounded-full flex items-center justify-center flex-shrink-0">
+                        <span class="text-black text-sm font-bold">T</span>
+                    </div>
+                    <div class="bg-noma-cyan/20 border border-noma-cyan rounded-lg p-3 max-w-xs">
+                        <p class="text-white text-sm">${content}</p>
+                    </div>
+                `;
+            }
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        function addTypingIndicator() {
+            const typingDiv = document.createElement('div');
+            typingDiv.id = 'typing-indicator';
+            typingDiv.className = 'flex items-start space-x-2';
+            typingDiv.innerHTML = `
+                <div class="w-8 h-8 bg-noma-green rounded-full flex items-center justify-center flex-shrink-0">
+                    <span class="text-black text-sm font-bold">N</span>
+                </div>
+                <div class="bg-gray-800 rounded-lg p-3 max-w-xs">
+                    <div class="flex space-x-1">
+                        <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                        <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.1s;"></div>
+                        <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.2s;"></div>
+                    </div>
+                </div>
+            `;
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        function removeTypingIndicator() {
+            const typingIndicator = document.getElementById('typing-indicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+        
+        async function sendMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+            
+            addMessage(message, true);
+            conversationHistory.push({ role: 'user', content: message });
+            chatInput.value = '';
+            
+            addTypingIndicator();
+            
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        history: conversationHistory
+                    })
+                });
+                
+                const data = await response.json();
+                removeTypingIndicator();
+                
+                if (data.response) {
+                    addMessage(data.response);
+                    conversationHistory.push({ role: 'assistant', content: data.response });
+                } else {
+                    addMessage('Lo siento, no pude procesar tu mensaje. Inténtalo de nuevo.');
+                }
+            } catch (error) {
+                removeTypingIndicator();
+                addMessage('Error de conexión. Inténtalo de nuevo.');
+            }
+        }
+        
+        chatSend.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>

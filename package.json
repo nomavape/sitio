@@ -1,0 +1,23 @@
+{
+  "name": "noma-landing",
+  "version": "1.0.0",
+  "description": "NøMA - Fuera del Algoritmo - Landing Page",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "echo 'Static site - no build needed'",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.38.0",
+    "mercadopago": "^1.5.14",
+    "ai": "^2.2.0",
+    "openai": "^4.0.0"
+  },
+  "devDependencies": {
+    "vercel": "^32.0.0"
+  },
+  "keywords": ["noma", "cbd", "vaporizer", "landing", "pre-venta"],
+  "author": "NøMA",
+  "license": "MIT"
+}

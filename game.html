@@ -1,0 +1,980 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiencia de Liberación</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            background-color: #000;
+            color: #fff;
+        }
+        
+        #game-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        #ui-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        #crosshair {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        
+        #hud {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 18px;
+        }
+        
+        #health-bar {
+            width: 200px;
+            height: 20px;
+            background: rgba(255, 0, 0, 0.5);
+            border: 2px solid #fff;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        #health-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, #ff0000, #00ff00);
+            transition: width 0.3s;
+        }
+        
+        #start-screen, #game-over {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 20;
+        }
+        
+        #game-over {
+            display: none;
+        }
+        
+        h1 {
+            font-size: 48px;
+            color: #7cbf70;
+            text-shadow: 3px 3px 0 #000;
+            margin-bottom: 30px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        
+        #story {
+            max-width: 600px;
+            text-align: center;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            font-size: 20px;
+            color: #ccc;
+        }
+        
+        .btn {
+            padding: 15px 50px;
+            background: #7cbf70;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            margin: 10px;
+            pointer-events: auto;
+        }
+        
+        .btn:hover {
+            background: #95d88a;
+            transform: scale(1.05);
+        }
+        
+        #gun {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 300px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M30,70 L70,70 L70,40 L80,40 L80,30 L70,30 L70,20 L30,20 Z" fill="%23555" stroke="%23333" stroke-width="2"/><rect x="40" y="30" width="20" height="20" fill="%23333"/></svg>') no-repeat center;
+            background-size: contain;
+            z-index: 15;
+            pointer-events: none;
+        }
+        
+        #instructions {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 16px;
+            color: #aaa;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px;
+        }
+
+        #loading {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #000;
+            z-index: 30;
+            flex-direction: column;
+        }
+
+        .loader {
+            border: 5px solid #333;
+            border-top: 5px solid #7cbf70;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        #logo {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            color: #7cbf70;
+            font-weight: bold;
+            letter-spacing: 2px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 15px;
+            border-radius: 5px;
+            z-index: 25;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #7cbf70;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="loading">
+        <div class="loader"></div>
+        <div>Cargando experiencia...</div>
+    </div>
+
+    <div id="game-container"></div>
+    
+    <div id="ui-container">
+        <div id="logo">LIBERACIÓN</div>
+        <div id="crosshair"></div>
+        
+        <div id="hud">
+            <div>PERSONAS LIBERADAS: <span id="score">0</span></div>
+            <div>ENERGÍA:</div>
+            <div id="health-bar"><div id="health-fill"></div></div>
+            <div style="margin-top: 10px;">
+                <button id="music-toggle" style="background: #7cbf70; color: white; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer; font-size: 12px;">
+                    🔇 Música
+                </button>
+            </div>
+        </div>
+        
+        <div id="gun"></div>
+        
+        <div id="instructions">
+            MOVER: FLECHAS | DISPARAR: CLICK IZQ | MIRAR: MOUSE
+        </div>
+        
+        <div id="start-screen">
+            <h1>EXPERIENCIA DE LIBERACIÓN</h1>
+            <div id="story">
+                <p>El algoritmo te tiene atrapado. Todos estamos atrapados en un bucle infinito de contenido.</p>
+                <p>Tu misión es liberar a las personas disparando humo para despertarlas.</p>
+                <p>¡Cada persona liberada recuperará su conciencia y se unirá a la revolución!</p>
+            </div>
+            <button class="btn" id="start-button">INICIAR EXPERIENCIA</button>
+        </div>
+        
+        <div id="game-over">
+            <h1>EXPERIENCIA COMPLETADA</h1>
+            <div id="story">
+                <p>Has liberado a <span id="final-score">0</span> personas</p>
+                <p>Encuentra tu equilibrio natural</p>
+            </div>
+            <button class="btn" id="restart-button">VOLVER A JUGAR</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/PointerLockControls.min.js"></script>
+    <script>
+        // Variables globales
+        let scene, camera, renderer, controls;
+        let zombies = [];
+        let smokeParticles = [];
+        let walls = [];
+        let player = { health: 100, score: 0, speed: 0.2, isMoving: { forward: false, backward: false, left: false, right: false } };
+        let clock = new THREE.Clock();
+        let isGameRunning = false;
+        let isGameOver = false;
+        let particles = [];
+        
+        // Inicializar el juego
+        function init() {
+            // Configurar escena
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x0a0a12);
+            scene.fog = new THREE.Fog(0x0a0a12, 20, 50);
+            
+            // Configurar cámara
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.y = 1.6;
+            
+            // Configurar renderizador
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.shadowMap.enabled = true;
+            document.getElementById('game-container').appendChild(renderer.domElement);
+            
+            // Configurar controles
+            controls = new THREE.PointerLockControls(camera, document.body);
+            
+            // Configurar iluminación
+            const ambientLight = new THREE.AmbientLight(0x404040);
+            scene.add(ambientLight);
+            
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            directionalLight.position.set(10, 20, 10);
+            directionalLight.castShadow = true;
+            directionalLight.shadow.mapSize.width = 1024;
+            directionalLight.shadow.mapSize.height = 1024;
+            scene.add(directionalLight);
+            
+            // Añadir luz ambiental adicional
+            const hemisphereLight = new THREE.HemisphereLight(0x443333, 0x222233, 0.6);
+            scene.add(hemisphereLight);
+            
+            // Crear escenario con estética digital/algoritmo
+            createScene();
+            
+            // Crear zombies (personas atrapadas en el algoritmo)
+            for (let i = 0; i < 12; i++) {
+                createZombie();
+            }
+            
+            // Crear partículas flotantes
+            createFloatingParticles();
+            
+            // Ocultar pantalla de carga
+            document.getElementById('loading').style.display = 'none';
+            
+            // Event listeners
+            document.getElementById('start-button').addEventListener('click', startGame, false);
+            document.getElementById('restart-button').addEventListener('click', restartGame, false);
+            document.getElementById('music-toggle').addEventListener('click', toggleMusic, false);
+            
+            document.addEventListener('keydown', onKeyDown, false);
+            document.addEventListener('keyup', onKeyUp, false);
+            document.addEventListener('click', onMouseClick, false);
+            
+            // Iniciar bucle de animación
+            animate();
+        }
+        
+        function createScene() {
+            // Crear suelo con patrón de algoritmo
+            const floorGeometry = new THREE.PlaneGeometry(100, 100, 20, 20);
+            const floorMaterial = new THREE.MeshStandardMaterial({ 
+                color: 0x111125,
+                roughness: 0.8,
+                metalness: 0.2,
+                wireframe: false
+            });
+            const floor = new THREE.Mesh(floorGeometry, floorMaterial);
+            floor.rotation.x = -Math.PI / 2;
+            floor.receiveShadow = true;
+            scene.add(floor);
+            
+            // Añadir líneas de código en el suelo
+            const lineMaterial = new THREE.LineBasicMaterial({ color: 0x7cbf70 });
+            for (let i = 0; i < 50; i++) {
+                const points = [];
+                points.push(new THREE.Vector3(Math.random() * 100 - 50, 0.1, Math.random() * 100 - 50));
+                points.push(new THREE.Vector3(Math.random() * 100 - 50, 0.1, Math.random() * 100 - 50));
+                
+                const lineGeometry = new THREE.BufferGeometry().setFromPoints(points);
+                const line = new THREE.Line(lineGeometry, lineMaterial);
+                scene.add(line);
+            }
+            
+            // Crear paredes con estética digital
+            const wallMaterial = new THREE.MeshStandardMaterial({ 
+                color: 0x1a1a2e,
+                roughness: 0.7,
+                metalness: 0.3
+            });
+            
+            // Paredes perimetrales
+            const wall1 = new THREE.Mesh(new THREE.BoxGeometry(100, 8, 2), wallMaterial);
+            wall1.position.set(0, 4, -50);
+            wall1.castShadow = true;
+            scene.add(wall1);
+            walls.push(wall1);
+            
+            const wall2 = new THREE.Mesh(new THREE.BoxGeometry(100, 8, 2), wallMaterial);
+            wall2.position.set(0, 4, 50);
+            wall2.castShadow = true;
+            scene.add(wall2);
+            walls.push(wall2);
+            
+            const wall3 = new THREE.Mesh(new THREE.BoxGeometry(2, 8, 100), wallMaterial);
+            wall3.position.set(-50, 4, 0);
+            wall3.castShadow = true;
+            scene.add(wall3);
+            walls.push(wall3);
+            
+            const wall4 = new THREE.Mesh(new THREE.BoxGeometry(2, 8, 100), wallMaterial);
+            wall4.position.set(50, 4, 0);
+            wall4.castShadow = true;
+            scene.add(wall4);
+            walls.push(wall4);
+            
+            // Paredes internas con forma de código
+            for (let i = 0; i < 15; i++) {
+                const width = Math.random() * 10 + 5;
+                const height = 8;
+                const depth = Math.random() * 10 + 2;
+                
+                const wall = new THREE.Mesh(
+                    new THREE.BoxGeometry(width, height, depth),
+                    wallMaterial
+                );
+                
+                wall.position.set(
+                    Math.random() * 80 - 40,
+                    4,
+                    Math.random() * 80 - 40
+                );
+                
+                wall.castShadow = true;
+                scene.add(wall);
+                walls.push(wall);
+                
+                // Añadir texto de código en las paredes
+                if (Math.random() > 0.5) {
+                    const codeMaterial = new THREE.MeshBasicMaterial({ color: 0x7cbf70 });
+                    const codeGeometry = new THREE.BoxGeometry(width * 0.8, 0.2, 0.1);
+                    const code = new THREE.Mesh(codeGeometry, codeMaterial);
+                    code.position.set(0, 2, depth/2 + 0.1);
+                    wall.add(code);
+                }
+            }
+        }
+        
+        function createFloatingParticles() {
+            const particleGeometry = new THREE.BufferGeometry();
+            const particleCount = 200;
+            const posArray = new Float32Array(particleCount * 3);
+            const colorArray = new Float32Array(particleCount * 3);
+            
+            for (let i = 0; i < particleCount * 3; i += 3) {
+                posArray[i] = (Math.random() - 0.5) * 100;
+                posArray[i+1] = Math.random() * 20;
+                posArray[i+2] = (Math.random() - 0.5) * 100;
+                
+                // Colores verdes para las partículas
+                colorArray[i] = 0.5 + Math.random() * 0.5;
+                colorArray[i+1] = 0.7 + Math.random() * 0.3;
+                colorArray[i+2] = 0.4 + Math.random() * 0.3;
+            }
+            
+            particleGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            particleGeometry.setAttribute('color', new THREE.BufferAttribute(colorArray, 3));
+            
+            const particleMaterial = new THREE.PointsMaterial({
+                size: 0.3,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.8
+            });
+            
+            const particles = new THREE.Points(particleGeometry, particleMaterial);
+            scene.add(particles);
+            
+            // Guardar referencia para animar
+            particles.userData = { speed: Math.random() * 0.01 + 0.005 };
+            particles.originalPositions = posArray.slice();
+        }
+        
+        function createZombie() {
+            // Crear un zombie más realista con múltiples partes
+            const group = new THREE.Group();
+            
+            // Cuerpo
+            const bodyGeometry = new THREE.CylinderGeometry(0.5, 0.5, 1.5, 8);
+            const bodyMaterial = new THREE.MeshStandardMaterial({ 
+                color: 0x555555,
+                roughness: 0.8,
+                metalness: 0.2
+            });
+            const body = new THREE.Mesh(bodyGeometry, bodyMaterial);
+            body.position.y = 0.75;
+            body.castShadow = true;
+            group.add(body);
+            
+            // Cabeza
+            const headGeometry = new THREE.SphereGeometry(0.4, 16, 16);
+            const headMaterial = new THREE.MeshStandardMaterial({ 
+                color: 0x888888,
+                roughness: 0.7,
+                metalness: 0.3
+            });
+            const head = new THREE.Mesh(headGeometry, headMaterial);
+            head.position.y = 1.8;
+            head.castShadow = true;
+            group.add(head);
+            
+            // Brazos
+            const armGeometry = new THREE.CylinderGeometry(0.15, 0.15, 1, 8);
+            const armMaterial = new THREE.MeshStandardMaterial({ 
+                color: 0x555555,
+                roughness: 0.8,
+                metalness: 0.2
+            });
+            
+            const leftArm = new THREE.Mesh(armGeometry, armMaterial);
+            leftArm.position.set(-0.7, 0.75, 0);
+            leftArm.rotation.z = Math.PI / 6;
+            leftArm.castShadow = true;
+            group.add(leftArm);
+            
+            const rightArm = new THREE.Mesh(armGeometry, armMaterial);
+            rightArm.position.set(0.7, 0.75, 0);
+            rightArm.rotation.z = -Math.PI / 6;
+            rightArm.castShadow = true;
+            group.add(rightArm);
+            
+            // Piernas
+            const legGeometry = new THREE.CylinderGeometry(0.2, 0.2, 1.2, 8);
+            const legMaterial = new THREE.MeshStandardMaterial({ 
+                color: 0x444444,
+                roughness: 0.8,
+                metalness: 0.2
+            });
+            
+            const leftLeg = new THREE.Mesh(legGeometry, legMaterial);
+            leftLeg.position.set(-0.25, -0.6, 0);
+            leftLeg.castShadow = true;
+            group.add(leftLeg);
+            
+            const rightLeg = new THREE.Mesh(legGeometry, legMaterial);
+            rightLeg.position.set(0.25, -0.6, 0);
+            rightLeg.castShadow = true;
+            group.add(rightLeg);
+            
+            // Ojos (brillo azul para representar pantallas)
+            const eyeGeometry = new THREE.SphereGeometry(0.1, 8, 8);
+            const eyeMaterial = new THREE.MeshBasicMaterial({ color: 0x00aaff, emissive: 0x0088cc });
+            
+            const leftEye = new THREE.Mesh(eyeGeometry, eyeMaterial);
+            leftEye.position.set(-0.15, 1.85, 0.35);
+            group.add(leftEye);
+            
+            const rightEye = new THREE.Mesh(eyeGeometry, eyeMaterial);
+            rightEye.position.set(0.15, 1.85, 0.35);
+            group.add(rightEye);
+            
+            // Aura digital (efecto de partículas alrededor del zombie)
+            const auraGeometry = new THREE.SphereGeometry(1.2, 16, 16);
+            const auraMaterial = new THREE.MeshBasicMaterial({
+                color: 0x00aaff,
+                transparent: true,
+                opacity: 0.2,
+                wireframe: true
+            });
+            const aura = new THREE.Mesh(auraGeometry, auraMaterial);
+            group.add(aura);
+            
+            // Posición inicial
+            group.position.set(
+                Math.random() * 60 - 30,
+                0,
+                Math.random() * 60 - 30
+            );
+            
+            // Rotación inicial aleatoria
+            group.rotation.y = Math.random() * Math.PI * 2;
+            
+            scene.add(group);
+            
+            zombies.push({
+                mesh: group,
+                state: 'zombie',
+                speed: Math.random() * 0.01 + 0.01,
+                danceTime: 0,
+                color: new THREE.Color(Math.random() * 0.5 + 0.5, Math.random() * 0.5 + 0.5, Math.random() * 0.5 + 0.5),
+                originalPositions: {
+                    leftArm: leftArm.rotation.z,
+                    rightArm: rightArm.rotation.z
+                }
+            });
+        }
+        
+        function shootSmoke() {
+            // Crear partículas de humo verde
+            const smokeGroup = new THREE.Group();
+            
+            for (let i = 0; i < 5; i++) {
+                const smokeGeometry = new THREE.SphereGeometry(0.05 + Math.random() * 0.05, 8, 8);
+                const smokeMaterial = new THREE.MeshBasicMaterial({ 
+                    color: 0x7cbf70,
+                    transparent: true,
+                    opacity: 0.6
+                });
+                
+                const smoke = new THREE.Mesh(smokeGeometry, smokeMaterial);
+                smoke.position.set(
+                    (Math.random() - 0.5) * 0.2,
+                    (Math.random() - 0.5) * 0.2,
+                    (Math.random() - 0.5) * 0.2
+                );
+                
+                smokeGroup.add(smoke);
+            }
+            
+            smokeGroup.position.copy(camera.position);
+            
+            // Dirección basada en la orientación de la cámara
+            const direction = new THREE.Vector3();
+            camera.getWorldDirection(direction);
+            
+            scene.add(smokeGroup);
+            
+            smokeParticles.push({
+                mesh: smokeGroup,
+                velocity: direction.multiplyScalar(0.5),
+                life: 1.0,
+                particles: smokeGroup.children
+            });
+            
+            // Efecto de sonido (simulado)
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = 300;
+            gainNode.gain.value = 0.1;
+            
+            oscillator.start();
+            gainNode.gain.exponentialRampToValueAtTime(0.00001, audioContext.currentTime + 0.2);
+            
+            oscillator.stop(audioContext.currentTime + 0.2);
+        }
+        
+        function updateGame(delta) {
+            // Movimiento del jugador con flechas
+            if (controls.isLocked) {
+                if (player.isMoving.forward) {
+                    controls.moveForward(player.speed);
+                }
+                if (player.isMoving.backward) {
+                    controls.moveForward(-player.speed);
+                }
+                if (player.isMoving.left) {
+                    controls.moveRight(-player.speed);
+                }
+                if (player.isMoving.right) {
+                    controls.moveRight(player.speed);
+                }
+            }
+            
+            // Actualizar partículas de humo
+            for (let i = smokeParticles.length - 1; i >= 0; i--) {
+                const p = smokeParticles[i];
+                p.mesh.position.add(p.velocity);
+                p.life -= delta;
+                
+                // Hacer que las partículas de humo se expandan
+                p.mesh.children.forEach(particle => {
+                    particle.scale.multiplyScalar(1.01);
+                    particle.material.opacity = p.life * 0.6;
+                });
+                
+                // Comprobar colisiones con zombies
+                for (let j = zombies.length - 1; j >= 0; j--) {
+                    const z = zombies[j];
+                    if (z.state === 'zombie') {
+                        const distance = p.mesh.position.distanceTo(z.mesh.position);
+                        
+                        if (distance < 1.5) {
+                            // Convertir zombie en persona liberada
+                            z.state = 'transforming';
+                            z.transformationTime = 0;
+                            
+                            // Efecto visual de transformación
+                            const transformGeometry = new THREE.SphereGeometry(2, 16, 16);
+                            const transformMaterial = new THREE.MeshBasicMaterial({
+                                color: 0x7cbf70,
+                                transparent: true,
+                                opacity: 0.5,
+                                wireframe: true
+                            });
+                            const transformSphere = new THREE.Mesh(transformGeometry, transformMaterial);
+                            transformSphere.position.copy(z.mesh.position);
+                            scene.add(transformSphere);
+                            
+                            z.transformSphere = transformSphere;
+                            
+                            player.score++;
+                            updateHUD();
+                            
+                            // Eliminar partícula
+                            scene.remove(p.mesh);
+                            smokeParticles.splice(i, 1);
+                            break;
+                        }
+                    }
+                }
+                
+                // Eliminar partículas viejas
+                if (p.life <= 0) {
+                    scene.remove(p.mesh);
+                    smokeParticles.splice(i, 1);
+                }
+            }
+            
+            // Actualizar zombies
+            for (const zombie of zombies) {
+                if (zombie.state === 'zombie') {
+                    // Perseguir al jugador
+                    const direction = new THREE.Vector3();
+                    direction.subVectors(camera.position, zombie.mesh.position).normalize();
+                    zombie.mesh.position.add(direction.multiplyScalar(zombie.speed));
+                    
+                    // Mirar al jugador
+                    zombie.mesh.lookAt(camera.position);
+                    
+                    // Movimiento de brazos zombie
+                    if (zombie.mesh.children[3] && zombie.mesh.children[4]) {
+                        zombie.mesh.children[3].rotation.z = zombie.originalPositions.leftArm + Math.sin(performance.now() * 0.005) * 0.1;
+                        zombie.mesh.children[4].rotation.z = zombie.originalPositions.rightArm + Math.sin(performance.now() * 0.005) * 0.1;
+                    }
+                    
+                    // Comprobar si alcanza al jugador
+                    const distance = zombie.mesh.position.distanceTo(camera.position);
+                    if (distance < 2) {
+                        player.health -= 5 * delta;
+                        updateHUD();
+                        
+                        if (player.health <= 0) {
+                            gameOver();
+                        }
+                    }
+                } else if (zombie.state === 'transforming') {
+                    // Transformación de zombie a bailarín
+                    zombie.transformationTime += delta;
+                    
+                    // Efecto visual de transformación
+                    if (zombie.transformSphere) {
+                        zombie.transformSphere.scale.multiplyScalar(1.05);
+                        zombie.transformSphere.material.opacity = 0.5 - (zombie.transformationTime / 2);
+                        
+                        if (zombie.transformationTime > 2) {
+                            scene.remove(zombie.transformSphere);
+                            zombie.transformSphere = null;
+                            zombie.state = 'dancer';
+                        }
+                    }
+                    
+                    // Cambiar color gradualmente
+                    const progress = zombie.transformationTime / 2;
+                    zombie.mesh.children.forEach(child => {
+                        if (child.material) {
+                            child.material.color.lerp(zombie.color, progress * 0.1);
+                        }
+                    });
+                } else if (zombie.state === 'dancer') {
+                    // Bailar (celebrar liberación)
+                    zombie.danceTime += delta;
+                    zombie.mesh.rotation.y += 5 * delta;
+                    zombie.mesh.position.y = Math.sin(zombie.danceTime * 5) * 0.2;
+                    
+                    // Mover brazos en baile
+                    if (zombie.mesh.children[3] && zombie.mesh.children[4]) {
+                        zombie.mesh.children[3].rotation.z = Math.sin(zombie.danceTime * 10) * 0.5;
+                        zombie.mesh.children[4].rotation.z = Math.cos(zombie.danceTime * 10) * 0.5;
+                    }
+                    
+                    // Cambiar color de la aura
+                    if (zombie.mesh.children[7]) {
+                        const hue = (zombie.danceTime * 10) % 1;
+                        zombie.mesh.children[7].material.color.setHSL(hue, 0.8, 0.5);
+                    }
+                }
+            }
+            
+            // Animar partículas flotantes
+            scene.children.forEach(child => {
+                if (child instanceof THREE.Points && child.userData) {
+                    const positions = child.geometry.attributes.position.array;
+                    const originalPositions = child.originalPositions;
+                    
+                    for (let i = 0; i < positions.length; i += 3) {
+                        positions[i+1] = originalPositions[i+1] + Math.sin(performance.now() * 0.001 + i) * 2;
+                    }
+                    
+                    child.geometry.attributes.position.needsUpdate = true;
+                }
+            });
+            
+            // Comprobar si todos los zombies han sido convertidos
+            if (zombies.length > 0 && zombies.every(z => z.state === 'dancer')) {
+                setTimeout(gameOver, 1000);
+            }
+        }
+        
+        function updateHUD() {
+            document.getElementById('score').textContent = player.score;
+            document.getElementById('health-fill').style.width = player.health + '%';
+        }
+        
+        function startGame() {
+            document.getElementById('start-screen').style.display = 'none';
+            isGameRunning = true;
+            controls.lock();
+            updateHUD();
+            
+            // Iniciar música de fondo
+            playBackgroundMusic();
+        }
+        
+        function playBackgroundMusic() {
+            // Crear elemento de audio
+            const audio = new Audio('/Fuera del Algoritmo.mp3');
+            audio.loop = true;
+            audio.volume = 0.3; // Volumen moderado para no interferir con el juego
+            
+            // Reproducir música
+            audio.play().catch(error => {
+                console.log('No se pudo reproducir la música automáticamente:', error);
+                // Si falla la reproducción automática, mostrar botón de play
+                showMusicButton(audio);
+            });
+            
+            // Guardar referencia para controlar desde el juego
+            window.gameMusic = audio;
+        }
+        
+        function showMusicButton(audio) {
+            // Crear botón de música si falla la reproducción automática
+            const musicButton = document.createElement('button');
+            musicButton.innerHTML = '🎵 Reproducir Música';
+            musicButton.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                z-index: 100;
+                background: #7cbf70;
+                color: white;
+                border: none;
+                padding: 10px 15px;
+                border-radius: 5px;
+                cursor: pointer;
+                font-size: 14px;
+            `;
+            
+            musicButton.addEventListener('click', () => {
+                audio.play();
+                musicButton.remove();
+            });
+            
+            document.body.appendChild(musicButton);
+        }
+        
+        function toggleMusic() {
+            const musicToggle = document.getElementById('music-toggle');
+            
+            if (window.gameMusic) {
+                if (window.gameMusic.paused) {
+                    window.gameMusic.play();
+                    musicToggle.innerHTML = '🔇 Música';
+                } else {
+                    window.gameMusic.pause();
+                    musicToggle.innerHTML = '🔊 Música';
+                }
+            }
+        }
+        
+        function restartGame() {
+            document.getElementById('game-over').style.display = 'none';
+            
+            // Reiniciar variables
+            player.health = 100;
+            player.score = 0;
+            
+            // Eliminar zombies existentes
+            for (const zombie of zombies) {
+                scene.remove(zombie.mesh);
+                if (zombie.transformSphere) {
+                    scene.remove(zombie.transformSphere);
+                }
+            }
+            zombies = [];
+            
+            // Eliminar partículas
+            for (const p of smokeParticles) {
+                scene.remove(p.mesh);
+            }
+            smokeParticles = [];
+            
+            // Crear nuevos zombies
+            for (let i = 0; i < 12; i++) {
+                createZombie();
+            }
+            
+            // Reiniciar posición de la cámara
+            camera.position.set(0, 1.6, 0);
+            controls.unlock();
+            
+            isGameOver = false;
+            isGameRunning = true;
+            updateHUD();
+        }
+        
+        function gameOver() {
+            isGameOver = true;
+            isGameRunning = false;
+            controls.unlock();
+            document.getElementById('final-score').textContent = player.score;
+            document.getElementById('game-over').style.display = 'flex';
+        }
+        
+        function onKeyDown(event) {
+            if (!isGameRunning) return;
+            
+            switch (event.code) {
+                case 'ArrowUp':
+                    player.isMoving.forward = true;
+                    break;
+                case 'ArrowDown':
+                    player.isMoving.backward = true;
+                    break;
+                case 'ArrowLeft':
+                    player.isMoving.left = true;
+                    break;
+                case 'ArrowRight':
+                    player.isMoving.right = true;
+                    break;
+            }
+        }
+        
+        function onKeyUp(event) {
+            switch (event.code) {
+                case 'ArrowUp':
+                    player.isMoving.forward = false;
+                    break;
+                case 'ArrowDown':
+                    player.isMoving.backward = false;
+                    break;
+                case 'ArrowLeft':
+                    player.isMoving.left = false;
+                    break;
+                case 'ArrowRight':
+                    player.isMoving.right = false;
+                    break;
+            }
+        }
+        
+        function onMouseClick() {
+            if (isGameRunning && controls.isLocked) {
+                shootSmoke();
+            } else if (!isGameRunning) {
+                // Si el juego no ha comenzado, intentar iniciarlo al hacer clic
+                if (document.getElementById('start-screen').style.display !== 'none') {
+                    startGame();
+                }
+            }
+        }
+        
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            const delta = Math.min(clock.getDelta(), 0.1);
+            
+            if (isGameRunning && !isGameOver) {
+                updateGame(delta);
+            }
+            
+            renderer.render(scene, camera);
+        }
+        
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+        
+        window.addEventListener('resize', onWindowResize);
+        
+        // Iniciar el juego cuando se cargue la página
+        window.addEventListener('load', function() {
+            // Pequeño retraso para asegurar que todo esté cargado
+            setTimeout(init, 500);
+        });
+    </script>
+</body>
+</html>
